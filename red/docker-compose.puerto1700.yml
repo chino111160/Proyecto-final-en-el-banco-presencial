@@ -1,0 +1,5 @@
+# Se suma al compose de la pila l10 del banco, SIN modificarlo: publica el UDP 1700 del puente de
+# pasarelas en el PC para que la HT-M7603 física le envíe (192.168.10.1:1700).
+services:
+  chirpstack-gateway-bridge:
+    ports: ["1700:1700/udp"]

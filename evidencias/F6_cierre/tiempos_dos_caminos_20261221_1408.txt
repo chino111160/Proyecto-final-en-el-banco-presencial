@@ -1,0 +1,13 @@
+Medicion 21-12-2026 14:08:04 (tiempo desde que la PC manda el valor hasta que Node-RED lo publica por MQTT)
+
+Camino por cable: Controllino -> Modbus -> OPC UA -> Node-RED (presion simulada, orden por USB)
+  4.0 bar -> cuentas 409 en 1.9 s
+  7.0 bar -> cuentas 716 en 2.0 s
+  4.0 bar -> cuentas 409 en 2.0 s
+  7.0 bar -> cuentas 716 en 1.0 s
+  6.0 bar -> cuentas 614 en 1.0 s
+
+Camino por radio: PLC 14 -> LoRaWAN -> pasarela -> ChirpStack -> Node-RED (nivel simulado; envio cada 30 s)
+  nivel 40 % -> llego 40 en 17.8 s | ChirpStack fCnt 60, objeto {"nivel": 40.0, "ts_nodo": 0.0, "alarma_temp": false, "ts_iso": "1970-01-01T00:00:00.000Z", "alarma_nivel": false, "temperatura": 20.0}, RSSI -19
+  nivel 60 % -> llego 60 en 20.0 s | ChirpStack fCnt 61, objeto {"temperatura": 20.0, "ts_nodo": 0.0, "ts_iso": "1970-01-01T00:00:00.000Z", "alarma_temp": false, "nivel": 60.0, "alarma_nivel": false}, RSSI -19
+  nivel 50 % -> llego 50 en 12.0 s | ChirpStack fCnt 62, objeto {"ts_nodo": 0.0, "ts_iso": "1970-01-01T00:00:00.000Z", "alarma_temp": false, "nivel": 50.0, "temperatura": 20.0, "alarma_nivel": false}, RSSI -20

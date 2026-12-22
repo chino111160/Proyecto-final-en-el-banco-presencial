@@ -1,0 +1,2 @@
+﻿3 | B-101: sobrepresión (R1), 8.5 bar | 3 | 21-12-2026 13:49:22
+4 | TR-01: alarma de tanque (R2), nivel 15.0 % | 2 | 21-12-2026 13:49:45

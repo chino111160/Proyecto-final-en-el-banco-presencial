@@ -1,0 +1,9 @@
+﻿11:46:45 ping con el cable ETH desenchufado
+
+Haciendo ping a 192.168.10.11 desde 192.168.10.1 con 32 bytes de datos:
+Tiempo de espera agotado para esta solicitud.
+Tiempo de espera agotado para esta solicitud.
+
+Estad�sticas de ping para 192.168.10.11:
+    Paquetes: enviados = 2, recibidos = 0, perdidos = 2
+    (100% perdidos),

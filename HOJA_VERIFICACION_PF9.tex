@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{array,longtable,enumitem}
+\usepackage{lmodern}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\sloppy
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+{\large\bfseries Universidad de Cuenca --- Informática Industrial (M8)}\\[2pt]
+{\Large\bfseries Tabla PF.9 --- Hoja de verificación por fase, a cargo del docente}
+
+\medskip
+Proyecto final «Del campo al ERP», variante presencial. Banco 3.\\
+Estudiante: Efraín Adolfo Alvarado Plasencia (trabajo individual).\\
+Docente: Ph.D. Pablo Andrés Barbecho Bautista.
+
+\medskip
+El docente comprueba cada fila en el banco, con el sistema funcionando en vivo, y la fecha y firma.
+
+\bigskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|L{8.6cm}|L{2.4cm}|L{3.9cm}|}
+\hline
+\textbf{Fase} & \textbf{Qué comprueba el docente en vivo} & \textbf{Fecha} & \textbf{Visto bueno (firma)}\\ \hline
+F0 & ot-lab y pila l10 en ejecución; ChirpStack y Odoo abiertos, con Mantenimiento disponible; Node-RED conectado al broker; borrador de pirámide & & \\[24pt] \hline
+F1 & \texttt{mbpoll} sigue a P1; el relé conmuta por FC6; la protección actúa sin cable de red & & \\[24pt] \hline
+F2 & \texttt{Bombeo} en el cliente OPC UA: árbol, \texttt{NodeId} y estado \texttt{Good} cambiando con P1 & & \\[24pt] \hline
+F3 & Pasarela en línea, unión, ascendente decodificado y mensaje en el broker & & \\[24pt] \hline
+F4 & Tablero único con los dos caminos, sus antigüedades y el aviso «sin datos» & & \\[24pt] \hline
+F5 & Alarma nueva: una solicitud; alarma sostenida: ninguna más; tras cerrarla: una nueva & & \\[24pt] \hline
+F6 & Fallo provocado, tablas de la sección h) completas y pirámide CIM definitiva & & \\[24pt] \hline
+--- & \textbf{Sistema completo extremo a extremo}: del potenciómetro y del nodo a la solicitud en Odoo & & \\[24pt] \hline
+\end{tabular}
+
+\bigskip
+\textbf{Condiciones del banco:} no tiene potenciómetros ni módulo DS3231. La presión (P1) y el nivel (P2) se escriben por
+puerto serie, la temperatura es fija (20\,°C) y la hora del nodo la lleva el reloj interno del ESP32.
+
+\newpage
+{\Large\bfseries Guion personal: cómo mostrar cada fila}\quad (no se entrega)
+
+\medskip
+\textbf{Antes de empezar:} seguir «Para volver a montar» de \texttt{PENDIENTE\_al\_salir.md}.
+Abrir: tablero \texttt{localhost:1880/dashboard/planta}, ChirpStack \texttt{:8089}, Odoo \texttt{:8069}, UaExpert,
+monitor serie del Controllino (115200) y \texttt{python scripts\textbackslash nodo.py}.
+
+\textbf{Importante:} en Odoo, pasar a \emph{Reparado} las solicitudes que sigan abiertas; si no, la alarma no crea otra.
+
+\begin{description}[style=nextline,leftmargin=0.9cm]
+\item[F0] Mostrar Docker en marcha, las tres páginas abiertas y \texttt{PIRAMIDE\_banco\_presencial.svg}.
+\item[F1] Primero \texttt{docker stop opcua-py} (el Controllino atiende un cliente a la vez). Leer:\\
+{\footnotesize\texttt{docker exec tab-editor mbpoll -m tcp -a 1 -0 -r 0 -c 6 -t 4 -1 192.168.10.11}}\\
+Escribir \texttt{4} y luego \texttt{7} en el monitor serie y volver a leer (409 y 716). Encender el relé por FC6
+(con 0 al final se apaga):\\
+{\footnotesize\texttt{docker exec tab-editor mbpoll -m tcp -a 1 -0 -r 4 -t 4 -1 -W 192.168.10.11 1}}\\
+Sin cable de red: I16 marcha, escribir \texttt{8.5} (dispara), escribir \texttt{6}, pulsar I18. Volver a poner el cable y
+\texttt{docker start opcua-py}; en Node-RED, Deploy $>$ Full.
+\item[F2] En UaExpert: \texttt{Objects} $>$ \texttt{Bombeo}; arrastrar \texttt{Presion}; cambiar la presión y ver \texttt{Good}.
+\item[F3] ChirpStack: \texttt{Gateways} (en línea) y el dispositivo \texttt{nodo-tr01-fisico} $>$ \texttt{Events}
+(\texttt{join} y \texttt{up}). No abrir la pestaña \texttt{OTAA keys}. En el broker:\\
+{\footnotesize\texttt{docker exec tab-broker mosquitto\_sub -h localhost -t "application/+/device/+/event/up" -C 1}}
+\item[F4] Tablero: cambiar presión y nivel. Para «sin datos», quitar el cable del Controllino.
+\item[F5] \texttt{nivel 15} (una solicitud); esperar dos envíos (ninguna más); en Odoo pasarla a \emph{Reparado};
+\texttt{nivel 50} y otra vez \texttt{nivel 15} (nueva). Bomba: \texttt{8.5} más de 10\,s, \texttt{6}, I18.
+\item[F6] Quitar el cable del Controllino y explicar qué muestra cada nivel; mostrar
+\texttt{REVISION\_TOTAL\_20261221.md} (Tablas PF.7 y PF.8) y la pirámide.
+\item[Extremo a extremo] Presión y nivel por puerto serie, hasta ver las solicitudes en Odoo.
+\end{description}
+\end{document}

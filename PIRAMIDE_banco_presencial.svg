@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="100%" font-family="Segoe UI, Arial, sans-serif" fill="#111">
+  <rect width="1400" height="940" fill="#fff"/>
+  <text x="20" y="42" font-size="30" font-weight="700">Pirámide CIM del banco 3 · EB-01 Bombeo y TR-01 Tanque</text>
+  <text x="20" y="72" font-size="18" fill="#444">Del campo al ERP. Computadora: 192.168.10.1 · Efraín Adolfo Alvarado Plasencia · 21-12-2026</text>
+
+  <!-- pirámide -->
+  <polygon points="185,100 295,100 322,218 158,218" fill="#5b3f8c"/>
+  <polygon points="149,256 331,256 358,374 122,374" fill="#2f5fa8"/>
+  <polygon points="114,412 366,412 394,530 86,530" fill="#1f7a78"/>
+  <polygon points="78,568 402,568 429,686 51,686" fill="#3c7d3a"/>
+  <polygon points="42,724 438,724 465,842 15,842" fill="#7a6a2f"/>
+  <g fill="#fff" text-anchor="middle" font-size="22" font-weight="700">
+    <text x="240" y="167">4 · ERP</text>
+    <text x="240" y="323">3 · MES</text>
+    <text x="240" y="479">2 · Supervisión</text>
+    <text x="240" y="635">1 · Control</text>
+    <text x="240" y="791">0 · Campo</text>
+  </g>
+
+  <!-- detalle por nivel -->
+  <g fill="#f5f6f8" stroke="#c9ced6">
+    <rect x="490" y="100" width="890" height="118" rx="8"/>
+    <rect x="490" y="256" width="890" height="118" rx="8"/>
+    <rect x="490" y="412" width="890" height="118" rx="8"/>
+    <rect x="490" y="568" width="890" height="118" rx="8"/>
+    <rect x="490" y="724" width="890" height="118" rx="8"/>
+  </g>
+  <g font-size="19">
+    <text x="510" y="132">Odoo, módulo Mantenimiento (base «banco») · localhost:8069</text>
+    <text x="510" y="162">Equipos B-101 y TR-01 · solicitudes de mantenimiento correctivo</text>
+    <text x="510" y="202" font-weight="700" fill="#5b3f8c">Decide: qué se repara, quién lo hace y cuándo queda cerrado.</text>
+
+    <text x="510" y="288">Node-RED, pestaña «Gestión» · localhost:1880</text>
+    <text x="510" y="318">R1: alarma de la bomba B-101 más de 10 s · R2: alarma del tanque TR-01</text>
+    <text x="510" y="358" font-weight="700" fill="#2f5fa8">Decide: si una alarma merece una solicitud, una sola abierta por equipo.</text>
+
+    <text x="510" y="444">opcua-py :4840/lab/ · UaExpert · tablero Node-RED :1880/dashboard/planta</text>
+    <text x="510" y="474">MQTT 192.168.1.50:1883 · ChirpStack :8089 · pasarela HT-M7603 192.168.10.70</text>
+    <text x="510" y="514" font-weight="700" fill="#1f7a78">Decide: qué ve el operador y cuándo marcar «sin datos» (bomba 5 s, tanque 75 s).</text>
+
+    <text x="510" y="600">Controllino Mega 192.168.10.11:502, unidad 1 · protege la bomba</text>
+    <text x="510" y="630">ESP32 PLC 14 + RN2903 · adquiere el tanque · OTAA, puerto 10, cada 30 s</text>
+    <text x="510" y="670" font-weight="700" fill="#3c7d3a">Decide: para la bomba sobre 8 bar, aunque no haya computadora ni red.</text>
+
+    <text x="510" y="756">Bomba B-101 (relé R0, luz D0) · tanque TR-01 · I16 marcha, I17 paro, I18 rearme</text>
+    <text x="510" y="786">Presión y nivel SIMULADOS · temperatura fija 20 °C · alarma (relé R1, luz D2)</text>
+    <text x="510" y="826" font-weight="700" fill="#7a6a2f">No decide: aquí solo se mide y se actúa.</text>
+  </g>
+
+  <!-- protocolo de cada frontera -->
+  <g stroke="#555" stroke-width="2">
+    <line x1="240" y1="221" x2="480" y2="237"/>
+    <line x1="240" y1="533" x2="480" y2="549"/>
+    <line x1="240" y1="689" x2="480" y2="705"/>
+  </g>
+  <line x1="15" y1="393" x2="480" y2="393" stroke="#c0182b" stroke-width="4" stroke-dasharray="12 7"/>
+  <g font-size="18" font-weight="700">
+    <text x="510" y="243">4 ↔ 3 · HTTP + JSON-RPC, puerto 8069 (execute_kw)</text>
+    <text x="510" y="399" fill="#c0182b">Frontera TO/TI · 3 ↔ 2 · OPC UA :4840 (bomba) y MQTT :1883 (tanque)</text>
+    <text x="510" y="555">2 ↔ 1 · Modbus TCP :502 (bomba) · LoRaWAN US915 sub-banda 2 y UDP :1700 (tanque)</text>
+    <text x="510" y="711">1 ↔ 0 · Señales de 24 V (I16, I17, I18, R0, R1) y entradas analógicas (simuladas)</text>
+  </g>
+
+  <text x="20" y="884" font-size="19">Niveles según IEC 62264-1 (ISA-95). Node-RED ocupa dos: tablero en el nivel 2 y reglas en el nivel 3.</text>
+  <text x="20" y="918" font-size="18" fill="#444">Medido en el banco: un cambio por cable se ve en 1 a 2 s; por radio, en 12 a 20 s. Rearme con I18 solo por debajo de 7 bar.</text>
+</svg>

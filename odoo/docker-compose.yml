@@ -1,0 +1,29 @@
+# Odoo 17 y su PostgreSQL (nivel 4) SOLO para la variante presencial: mismas imágenes que el
+# entorno de clase, pero con datos propios (volúmenes pfpres_*). No toca el Odoo de la variante
+# virtual. Los dos usan el puerto 8069: detén l11 antes de arrancar este.
+#   docker compose -p pfpres --env-file .env up -d
+name: pfpres
+services:
+  db:
+    image: postgres:15
+    container_name: pfpres-odoo-db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${CLAVE_POSTGRES:?falta odoo/.env}
+    volumes: ["pfpres_db:/var/lib/postgresql/data"]
+
+  odoo:
+    image: odoo:17
+    container_name: pfpres-odoo
+    depends_on: [db]
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${CLAVE_POSTGRES:?falta odoo/.env}
+    ports: ["127.0.0.1:8069:8069"]
+    volumes: ["pfpres_odoo:/var/lib/odoo"]
+
+volumes:
+  pfpres_db:
+  pfpres_odoo:

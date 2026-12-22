@@ -1,0 +1,42 @@
+<stdin>:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+Requested session timeout to be 3600000ms, got 600000ms instead
+<stdin>:11: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+<stdin>:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+<stdin>:3: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+12:04:19.4  Presion=614  estado=Good  sello=al dia  marca_origen=12:04:18.4
+12:04:19.4  BombaMarcha=0  estado=Good  sello=al dia  marca_origen=12:04:18.4
+12:04:19.4  Bomba=0  estado=Good  sello=al dia  marca_origen=12:04:18.4
+12:04:19.4  Alarma=1  estado=Good  sello=al dia  marca_origen=12:04:18.4
+Future for request id 872 is already done
+Traceback (most recent call last):
+  File "<stdin>", line 32, in <module>
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<stdin>", line 14, in main
+  File "/usr/local/lib/python3.12/site-packages/asyncua/common/node.py", line 232, in read_data_value
+    return await self.read_attribute(ua.AttributeIds.Value, None, raise_on_bad_status)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asyncua/common/node.py", line 358, in read_attribute
+    result = await self.session.read(params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asyncua/client/ua_session.py", line 232, in read
+    data = await self._send_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asyncua/client/ua_session.py", line 100, in _send_request
+    return await self._client._send_request(request, timeout, message_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asyncua/client/ua_client.py", line 615, in _send_request
+    return await self.protocol.send_request(request, timeout, message_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asyncua/client/ua_client.py", line 214, in send_request
+    await self.pre_request_hook()
+  File "/usr/local/lib/python3.12/site-packages/asyncua/client/client.py", line 842, in _wait_until_ready
+    raise ConnectionError("client is disconnected")
+ConnectionError: client is disconnected

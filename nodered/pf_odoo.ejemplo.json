@@ -1,0 +1,8 @@
+{
+  "db": "banco",
+  "usuario": "admin",
+  "clave": "cambiame",
+  "equipo_b101": 1,
+  "equipo_tr01": 2,
+  "dispositivo": "efrain-alvarado-plc14"
+}

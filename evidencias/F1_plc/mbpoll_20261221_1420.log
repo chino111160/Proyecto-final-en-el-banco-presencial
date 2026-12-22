@@ -1,0 +1,44 @@
+mbpoll (contenedor tab-editor) contra 192.168.10.11, unidad 1, con la pasarela OPC UA detenida
+--- presion simulada 4 bar; FC3 registros 0-5
+$ mbpoll -m tcp -a 1 -0 -r 0 -c 6 -t 4 -1 192.168.10.11
+                        start reference = 0, count = 6
+-- Polling slave 1...
+[0]: 	409
+[1]: 	0
+[2]: 	0
+[3]: 	0
+[4]: 	0
+[5]: 	0
+--- presion simulada 7 bar; FC3 registros 0-5
+$ mbpoll -m tcp -a 1 -0 -r 0 -c 6 -t 4 -1 192.168.10.11
+                        start reference = 0, count = 6
+-- Polling slave 1...
+[0]: 	716
+[1]: 	0
+[2]: 	0
+[3]: 	0
+[4]: 	0
+[5]: 	0
+--- FC6: escribir 1 y luego 0 en el registro 4 (orden de la bomba)
+$ mbpoll -m tcp -a 1 -0 -r 4 -t 4 -1 -W 192.168.10.11 1
+                        start reference = 4, count = 1
+$ mbpoll -m tcp -a 1 -0 -r 0 -c 6 -t 4 -1 192.168.10.11
+                        start reference = 0, count = 6
+-- Polling slave 1...
+[0]: 	716
+[1]: 	1
+[2]: 	0
+[3]: 	0
+[4]: 	1
+[5]: 	0
+$ mbpoll -m tcp -a 1 -0 -r 4 -t 4 -1 -W 192.168.10.11 0
+                        start reference = 4, count = 1
+$ mbpoll -m tcp -a 1 -0 -r 0 -c 6 -t 4 -1 192.168.10.11
+                        start reference = 0, count = 6
+-- Polling slave 1...
+[0]: 	716
+[1]: 	0
+[2]: 	0
+[3]: 	0
+[4]: 	0
+[5]: 	0

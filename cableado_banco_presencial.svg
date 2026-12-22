@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1880" width="1800" height="1880" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1800" height="1880" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="30" y="42" font-size="28" fill="#0b2a55" font-weight="bold" text-anchor="start">Cableado del banco presencial (rótulo 3): qué hace cada cable</text>
+<text x="30" y="70" font-size="16" fill="#555" font-weight="normal" text-anchor="start">Proyecto PF · tal como se probó en el laboratorio el 21-12-2026 · línea continua = lo conectas tú · discontinua = ya viene puesto en el banco · punteada = radio</text>
+<rect x="20" y="90" width="590" height="860" rx="14" fill="#eef3fa" stroke="#8ea9c9" stroke-width="2"/>
+<text x="40" y="120" font-size="19" fill="#0b2a55" font-weight="bold" text-anchor="start">ESTACIÓN DE BOMBEO EB-01 · cable</text>
+<rect x="640" y="90" width="500" height="860" rx="14" fill="#f6f6f6" stroke="#aaaaaa" stroke-width="2"/>
+<text x="660" y="120" font-size="19" fill="#0b2a55" font-weight="bold" text-anchor="start">PC, RED Y PASARELA</text>
+<rect x="1190" y="90" width="590" height="860" rx="14" fill="#eef3fa" stroke="#8ea9c9" stroke-width="2"/>
+<text x="1210" y="120" font-size="19" fill="#0b2a55" font-weight="bold" text-anchor="start">ESTACIÓN DEL TANQUE TR-01 · radio</text>
+<rect x="40" y="140" width="240" height="80" rx="10" fill="#fff" stroke="#0b2a55" stroke-width="2"/>
+<text x="160" y="172" font-size="16" fill="#0b2a55" font-weight="bold" text-anchor="middle">FUENTE 24 V CC · 5 A</text>
+<text x="160" y="192" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">Delixi CDKN-S120-24</text>
+<rect x="200" y="330" width="380" height="330" rx="10" fill="#fff" stroke="#0b2a55" stroke-width="2"/>
+<text x="385" y="455" font-size="18" fill="#0b2a55" font-weight="bold" text-anchor="middle">CONTROLLINO MEGA</text>
+<text x="385" y="478" font-size="14" fill="#444" font-weight="normal" text-anchor="middle">PLC de bombeo · 192.168.10.11</text>
+<text x="385" y="498" font-size="14" fill="#444" font-weight="normal" text-anchor="middle">Modbus TCP 502, unidad 1</text>
+<rect x="40" y="760" width="200" height="110" rx="10" fill="#fff2cc" stroke="#bf8f00" stroke-width="2"/>
+<text x="140" y="790" font-size="15" fill="#7a5b00" font-weight="bold" text-anchor="middle">PRESIÓN SIMULADA</text>
+<text x="140" y="815" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">sin potenciómetro:</text>
+<text x="140" y="835" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">monitor serie, en bar</text>
+<text x="140" y="855" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">(ej.: 8.5 y Enter)</text>
+<rect x="260" y="760" width="170" height="110" rx="10" fill="#fff" stroke="#0b2a55" stroke-width="2"/>
+<text x="345" y="810" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="middle">PULSADORES</text>
+<text x="345" y="832" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">verdes, en el panel</text>
+<rect x="445" y="760" width="150" height="110" rx="10" fill="#fff" stroke="#0b2a55" stroke-width="2"/>
+<text x="475" y="800" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">bomba</text>
+<text x="555" y="800" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">alarma</text>
+<text x="520" y="830" font-size="12" fill="#666" font-weight="normal" text-anchor="middle">sin carga: mira</text>
+<text x="520" y="848" font-size="12" fill="#666" font-weight="normal" text-anchor="middle">pilotos D0 y D2</text>
+<path d="M 90,220 L 90,370 L 200,370" fill="none" stroke="#d32f2f" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 150,220 L 150,420 L 200,420" fill="none" stroke="#222222" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 285,660 L 285,760" fill="none" stroke="#c99400" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 345,660 L 345,760" fill="none" stroke="#c99400" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 405,660 L 405,760" fill="none" stroke="#c99400" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 475,660 L 475,760" fill="none" stroke="#2e8b57" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 555,660 L 555,760" fill="none" stroke="#2e8b57" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 500,330 L 500,200 L 740,200" fill="none" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 400,330 L 400,270 L 665,270 L 665,470 L 720,470" fill="none" stroke="#333333" stroke-width="4.5"/>
+<rect x="740" y="160" width="300" height="80" rx="10" fill="#fff" stroke="#0b2a55" stroke-width="2"/>
+<text x="890" y="196" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="middle">SWITCH DEL BANCO</text>
+<text x="890" y="217" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">8 puertos · 6, 7 y 8 libres</text>
+<rect x="720" y="340" width="340" height="250" rx="10" fill="#fff" stroke="#0b2a55" stroke-width="2"/>
+<text x="890" y="372" font-size="17" fill="#0b2a55" font-weight="bold" text-anchor="middle">PC · 192.168.10.1</text>
+<text x="890" y="420" font-size="14" fill="#444" font-weight="normal" text-anchor="middle">Arduino IDE (programar y monitor)</text>
+<text x="890" y="444" font-size="14" fill="#444" font-weight="normal" text-anchor="middle">UaExpert</text>
+<text x="890" y="468" font-size="14" fill="#444" font-weight="normal" text-anchor="middle">Docker: opcua-py, Node-RED,</text>
+<text x="890" y="492" font-size="14" fill="#444" font-weight="normal" text-anchor="middle">broker, ChirpStack, Odoo</text>
+<text x="890" y="516" font-size="14" fill="#444" font-weight="normal" text-anchor="middle">Wi-Fi: solo para Internet</text>
+<rect x="730" y="690" width="320" height="90" rx="10" fill="#fff" stroke="#0b2a55" stroke-width="2"/>
+<text x="890" y="728" font-size="16" fill="#0b2a55" font-weight="bold" text-anchor="middle">PASARELA HT-M7603</text>
+<text x="890" y="750" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">IP fija 192.168.10.70 → PC, UDP 1700</text>
+<path d="M 890,340 L 890,240" fill="none" stroke="#1d4ed8" stroke-width="4.5"/>
+<path d="M 1050,735 L 1105,735 L 1105,200 L 1040,200" fill="none" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 890,780 L 890,850" fill="none" stroke="#555555" stroke-width="4.5" stroke-dasharray="11 7"/>
+<circle cx="890" cy="855" r="10" fill="#555"/>
+<text x="890" y="888" font-size="14" fill="#333" font-weight="bold" text-anchor="middle">antena de la pasarela</text>
+<rect x="1580" y="140" width="180" height="80" rx="10" fill="#fff" stroke="#0b2a55" stroke-width="2"/>
+<text x="1670" y="170" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="middle">+24 V y 0 V</text>
+<text x="1670" y="190" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">(misma fuente)</text>
+<rect x="1240" y="340" width="520" height="320" rx="10" fill="#fff" stroke="#0b2a55" stroke-width="2"/>
+<text x="1500" y="462" font-size="18" fill="#0b2a55" font-weight="bold" text-anchor="middle">ESP32 PLC 14 (V4) + LoRa</text>
+<text x="1500" y="485" font-size="14" fill="#444" font-weight="normal" text-anchor="middle">nodo LoRaWAN clase A · US915 sub-banda 2</text>
+<text x="1500" y="505" font-size="14" fill="#444" font-weight="normal" text-anchor="middle">transmite solo por radio</text>
+<rect x="1225" y="760" width="240" height="110" rx="10" fill="#fff2cc" stroke="#bf8f00" stroke-width="2"/>
+<text x="1345" y="790" font-size="15" fill="#7a5b00" font-weight="bold" text-anchor="middle">NIVEL SIMULADO</text>
+<text x="1345" y="815" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">sin potenciómetro:</text>
+<text x="1345" y="835" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">monitor serie</text>
+<text x="1345" y="855" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">(ej.: nivel 15 y Enter)</text>
+<rect x="1500" y="760" width="260" height="110" rx="10" fill="#f6f6f6" stroke="#aaaaaa" stroke-width="2"/>
+<text x="1630" y="795" font-size="16" fill="#0b2a55" font-weight="bold" text-anchor="middle">SIN RELOJ DS3231</text>
+<text x="1630" y="820" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">el banco no lo tiene: la hora</text>
+<text x="1630" y="840" font-size="13" fill="#444" font-weight="normal" text-anchor="middle">la pone scripts/nodo.py por USB</text>
+<path d="M 1620,220 L 1620,340" fill="none" stroke="#d32f2f" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 1710,220 L 1710,340" fill="none" stroke="#222222" stroke-width="4.5" stroke-dasharray="11 7"/>
+<path d="M 1060,470 L 1240,470" fill="none" stroke="#333333" stroke-width="4.5"/>
+<path d="M 1330,340 L 1330,250" fill="none" stroke="#555555" stroke-width="4.5" stroke-dasharray="11 7"/>
+<circle cx="1330" cy="244" r="10" fill="#555"/>
+<text x="1350" y="240" font-size="14" fill="#333" font-weight="bold" text-anchor="start">antena corta, rótulo «LORA»</text>
+<text x="1350" y="260" font-size="13" fill="#c62828" font-weight="bold" text-anchor="start">puesta: no la quites</text>
+<text x="1745" y="560" font-size="12" fill="#777" font-weight="normal" text-anchor="end">Ethernet enchufado al switch:</text>
+<text x="1745" y="577" font-size="12" fill="#777" font-weight="normal" text-anchor="end">el programa no lo usa</text>
+<path d="M 905,855 L 1165,855 L 1165,244 L 1318,244" fill="none" stroke="#c62828" stroke-width="4.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+<text x="1035" y="842" font-size="14" fill="#c62828" font-weight="bold" text-anchor="middle">radio LoRaWAN 915 MHz</text>
+<circle cx="90" cy="265" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="90" y="270" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="150" cy="265" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="150" y="270" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="285" cy="712" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="285" y="717" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="285" cy="660" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="285" y="646" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">I16</text>
+<circle cx="285" cy="760" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="345" cy="712" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="345" y="717" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">4</text>
+<circle cx="345" cy="660" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="345" y="646" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">I17</text>
+<circle cx="345" cy="760" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="405" cy="712" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="405" y="717" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="405" cy="660" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="405" y="646" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">I18</text>
+<circle cx="405" cy="760" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="475" cy="712" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="475" y="717" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">6</text>
+<circle cx="475" cy="660" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="475" y="646" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">R0</text>
+<circle cx="475" cy="760" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="555" cy="712" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="555" y="717" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">7</text>
+<circle cx="555" cy="660" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="555" y="646" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">R1</text>
+<circle cx="555" cy="760" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="625" cy="200" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="625" y="205" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">8</text>
+<circle cx="665" cy="370" r="14" fill="#e8590c" stroke="#e8590c" stroke-width="2.5"/>
+<text x="665" y="375" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">9</text>
+<circle cx="90" cy="220" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="78" y="240" font-size="13" fill="#333" font-weight="bold" text-anchor="end">+24</text>
+<circle cx="150" cy="220" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="164" y="240" font-size="13" fill="#333" font-weight="bold" text-anchor="start">0V</text>
+<circle cx="200" cy="370" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="212" y="375" font-size="13" fill="#333" font-weight="bold" text-anchor="start">+24V</text>
+<circle cx="200" cy="420" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="212" y="425" font-size="13" fill="#333" font-weight="bold" text-anchor="start">0V</text>
+<circle cx="500" cy="330" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="500" y="354" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">ETH</text>
+<circle cx="400" cy="330" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="400" y="354" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">USB</text>
+<circle cx="890" cy="290" r="14" fill="#e8590c" stroke="#e8590c" stroke-width="2.5"/>
+<text x="890" y="295" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">10</text>
+<circle cx="1105" cy="620" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1105" y="625" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">11</text>
+<circle cx="890" cy="812" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="890" y="817" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">12</text>
+<circle cx="740" cy="200" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="752" y="188" font-size="13" fill="#333" font-weight="bold" text-anchor="start">p1-5</text>
+<circle cx="890" cy="240" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="904" y="260" font-size="13" fill="#333" font-weight="bold" text-anchor="start">p6</text>
+<circle cx="1040" cy="200" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="1030" y="188" font-size="13" fill="#333" font-weight="bold" text-anchor="end">p1-5</text>
+<circle cx="890" cy="340" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="720" cy="470" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="732" y="475" font-size="13" fill="#333" font-weight="bold" text-anchor="start">USB 1</text>
+<circle cx="1060" cy="470" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="1048" y="475" font-size="13" fill="#333" font-weight="bold" text-anchor="end">USB 2</text>
+<circle cx="890" cy="780" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="1050" cy="735" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="1620" cy="280" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1620" y="285" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">13</text>
+<circle cx="1710" cy="280" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1710" y="285" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">14</text>
+<circle cx="1198" cy="470" r="14" fill="#e8590c" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1198" y="475" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">15</text>
+<circle cx="1330" cy="297" r="14" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1330" y="302" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">16</text>
+<circle cx="1620" cy="220" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="1710" cy="220" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<circle cx="1620" cy="340" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="1620" y="364" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">+24V</text>
+<circle cx="1710" cy="340" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="1710" y="364" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">0V</text>
+<circle cx="1240" cy="470" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="1252" y="475" font-size="13" fill="#333" font-weight="bold" text-anchor="start">USB</text>
+<circle cx="1330" cy="340" r="6.5" fill="#fff" stroke="#0b2a55" stroke-width="2.5"/>
+<text x="1330" y="364" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">SMA</text>
+<rect x="20" y="970" width="1760" height="890" rx="14" fill="#fff" stroke="#8ea9c9" stroke-width="2"/>
+<text x="40" y="1002" font-size="19" fill="#0b2a55" font-weight="bold" text-anchor="start">Cable por cable</text>
+<text x="40" y="1036" font-size="13" fill="#555" font-weight="bold" text-anchor="start">EB-01 (izquierda)</text>
+<circle cx="58" cy="1072" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="58" y="1077" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">1</text>
+<text x="86" y="1068" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Fuente +24 V → Controllino +24V</text>
+<text x="86" y="1089" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">ya cableado por la regleta</text>
+<circle cx="58" cy="1129" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="58" y="1134" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">2</text>
+<text x="86" y="1125" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Fuente 0 V → Controllino 0V</text>
+<text x="86" y="1146" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">referencia común</text>
+<circle cx="58" cy="1186" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="58" y="1191" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">3</text>
+<text x="86" y="1182" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Pulsador MARCHA → I16</text>
+<text x="86" y="1203" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">al pulsar, el monitor serie muestra orden=1</text>
+<circle cx="58" cy="1243" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="58" y="1248" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">4</text>
+<text x="86" y="1239" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Pulsador PARO → I17</text>
+<text x="86" y="1260" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">al pulsar, orden=0</text>
+<circle cx="58" cy="1300" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="58" y="1305" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">5</text>
+<text x="86" y="1296" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Pulsador REARME → I18</text>
+<text x="86" y="1317" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">libera la alarma solo con 6,9 bar o menos</text>
+<circle cx="58" cy="1357" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="58" y="1362" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">6</text>
+<text x="86" y="1353" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Relé R0 → regleta (sin carga)</text>
+<text x="86" y="1374" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">bomba: clic y LED R0; piloto D0</text>
+<circle cx="58" cy="1414" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="58" y="1419" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">7</text>
+<text x="86" y="1410" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Relé R1 → regleta (sin carga)</text>
+<text x="86" y="1431" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">alarma: clic y LED R1; piloto D2</text>
+<circle cx="58" cy="1471" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="58" y="1476" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">8</text>
+<text x="86" y="1467" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Controllino ETH → switch</text>
+<text x="86" y="1488" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">cable blanco rotulado CONTROLLINO</text>
+<circle cx="58" cy="1528" r="15" fill="#e8590c" stroke="#e8590c" stroke-width="2.5"/>
+<text x="58" y="1533" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">9</text>
+<text x="86" y="1524" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Controllino USB-B → PC</text>
+<text x="86" y="1545" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">cargar el programa y escribir la presión</text>
+<text x="650" y="1036" font-size="13" fill="#555" font-weight="bold" text-anchor="start">PC, RED Y PASARELA (centro)</text>
+<circle cx="668" cy="1072" r="15" fill="#e8590c" stroke="#e8590c" stroke-width="2.5"/>
+<text x="668" y="1077" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">10</text>
+<text x="696" y="1068" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">PC (puerto Ethernet) → switch, p6</text>
+<text x="696" y="1089" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">el PC queda en 192.168.10.1/24</text>
+<circle cx="668" cy="1129" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="668" y="1134" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">11</text>
+<text x="696" y="1125" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Pasarela HT-M7603 → switch</text>
+<text x="696" y="1146" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">con IP fija 192.168.10.70</text>
+<circle cx="668" cy="1186" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="668" y="1191" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">12</text>
+<text x="696" y="1182" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Antena de la pasarela</text>
+<text x="696" y="1203" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">ya puesta</text>
+<text x="650" y="1247" font-size="13.5" fill="#c62828" font-weight="bold" text-anchor="start">Sin cable: el nodo y la pasarela se hablan por radio.</text>
+<rect x="650" y="1289" width="500" height="250" rx="10" fill="#fff2cc" stroke="#bf8f00" stroke-width="2"/>
+<text x="668" y="1319" font-size="16" fill="#7a5b00" font-weight="bold" text-anchor="start">Antes de energizar y al probar</text>
+<text x="668" y="1349" font-size="14" fill="#333" font-weight="normal" text-anchor="start">• Antenas atornilladas (nodo y pasarela).</text>
+<text x="668" y="1376" font-size="14" fill="#333" font-weight="normal" text-anchor="start">• No conectes nada en A0 ni en I0.7:</text>
+<text x="668" y="1403" font-size="14" fill="#333" font-weight="normal" text-anchor="start">   presión y nivel van simulados.</text>
+<text x="668" y="1430" font-size="14" fill="#333" font-weight="normal" text-anchor="start">• Presión: dispara con 8.1 o más;</text>
+<text x="668" y="1457" font-size="14" fill="#333" font-weight="normal" text-anchor="start">   rearma (I18) con 6.9 o menos.</text>
+<text x="668" y="1484" font-size="14" fill="#333" font-weight="normal" text-anchor="start">• Si una placa se reinicia: 3,0 bar y 50 %,</text>
+<text x="668" y="1511" font-size="14" fill="#333" font-weight="normal" text-anchor="start">   y el nodo pierde la hora.</text>
+<text x="1210" y="1036" font-size="13" fill="#555" font-weight="bold" text-anchor="start">TR-01 (derecha)</text>
+<circle cx="1228" cy="1072" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1228" y="1077" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">13</text>
+<text x="1256" y="1068" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">+24 V → ESP32 PLC 14</text>
+<text x="1256" y="1089" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">ya cableado</text>
+<circle cx="1228" cy="1129" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1228" y="1134" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">14</text>
+<text x="1256" y="1125" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">0 V → ESP32 PLC 14</text>
+<text x="1256" y="1146" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">ya cableado</text>
+<circle cx="1228" cy="1186" r="15" fill="#e8590c" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1228" y="1191" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">15</text>
+<text x="1256" y="1182" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">ESP32 PLC 14 USB → PC</text>
+<text x="1256" y="1203" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">cargar el programa; nivel con scripts/nodo.py</text>
+<circle cx="1228" cy="1243" r="15" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+<text x="1228" y="1248" font-size="14" fill="#e8590c" font-weight="bold" text-anchor="middle">16</text>
+<text x="1256" y="1239" font-size="15" fill="#0b2a55" font-weight="bold" text-anchor="start">Antena 915 MHz → SMA «LORA»</text>
+<text x="1256" y="1260" font-size="13.5" fill="#444" font-weight="normal" text-anchor="start">ya puesta; sin antena el módulo se daña</text>
+<text x="40" y="1800" font-size="13.5" fill="#555" font-weight="normal" text-anchor="start">Número relleno = cable que conectas tú · número hueco = ya viene en el banco.</text>
+<text x="40" y="1824" font-size="13.5" fill="#555" font-weight="normal" text-anchor="start">Colores: azul oscuro = Ethernet · negro = USB y 0 V · rojo = +24 V · verde = relés · amarillo = pulsadores.</text>
+</svg>

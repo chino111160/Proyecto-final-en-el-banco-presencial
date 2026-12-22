@@ -1,0 +1,9 @@
+plc.py con la pasarela OPC UA detenida (el Controllino atiende un cliente a la vez)
+--- presion simulada 7 bar
+14:10:57  presion(0)= 716 ( 7.0 bar)  marcha(1)=0  orden(4)=0  alarma(5)=0
+14:10:58  presion(0)= 716 ( 7.0 bar)  marcha(1)=0  orden(4)=0  alarma(5)=0
+14:10:59  presion(0)= 716 ( 7.0 bar)  marcha(1)=0  orden(4)=0  alarma(5)=0
+--- presion simulada 4 bar
+14:11:06  presion(0)= 409 ( 4.0 bar)  marcha(1)=0  orden(4)=0  alarma(5)=0
+14:11:07  presion(0)= 409 ( 4.0 bar)  marcha(1)=0  orden(4)=0  alarma(5)=0
+14:11:08  presion(0)= 409 ( 4.0 bar)  marcha(1)=0  orden(4)=0  alarma(5)=0

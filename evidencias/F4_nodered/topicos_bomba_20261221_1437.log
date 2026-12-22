@@ -1,0 +1,14 @@
+2026-12-21T19:37:05+0000 r=1 planta/bombeo/presion 665
+2026-12-21T19:37:05+0000 r=1 planta/bombeo/bomba false
+2026-12-21T19:37:05+0000 r=1 planta/bombeo/bomba_marcha false
+2026-12-21T19:37:05+0000 r=1 planta/bombeo/alarma false
+2026-12-21T19:37:05+0000 r=1 planta/erp/solicitud {"id":14,"regla":"R2","equipo":"TR-01","motivo":"R2 · Temperatura fuera de rango en TR-01: 58,6 °C","prioridad":"2","hora_utc":"2026-12-20T22:09:35.383Z"}
+2026-12-21T19:37:28+0000 r=0 planta/bombeo/alarma 0
+2026-12-21T19:37:33+0000 r=0 planta/bombeo/bomba 1
+2026-12-21T19:40:22+0000 r=0 planta/bombeo/presion 870
+2026-12-21T19:40:22+0000 r=0 planta/bombeo/bomba 0
+2026-12-21T19:40:22+0000 r=0 planta/bombeo/alarma 1
+2026-12-21T19:40:32+0000 r=0 planta/erp/solicitud #10 · B-101: sobrepresión (R1), 8.5 bar · 14:40:32
+2026-12-21T19:40:40+0000 r=0 planta/bombeo/presion 614
+2026-12-21T19:50:26+0000 r=0 planta/bombeo/alarma 0
+Timed out

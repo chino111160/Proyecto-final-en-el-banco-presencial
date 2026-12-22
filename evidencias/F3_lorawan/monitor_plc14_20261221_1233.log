@@ -1,0 +1,13 @@
+﻿12:33:48 === Nodo TR-01: ESP32 PLC 14 -> LoRaWAN (RN2903, US915 sub-banda 2) ===
+12:33:48 [AVISO] DS3231 sin hora: envia 'hora <unix>'
+12:33:49 Modulo: RN2903 1.0.5 Nov 06 2018 10:45:27
+12:33:49 HWEUI de fabrica (registralo como DevEUI en ChirpStack): 0004A30B0108973F
+12:33:54 MAC configurada (ok): sub-banda 2 = canales 8-15 + 65, 0 errores de canal
+12:34:01 JOIN,1,denied,6516 ms
+12:34:08 JOIN,2,denied,6174 ms
+12:34:16 JOIN,3,denied,6520 ms
+12:34:24 JOIN,4,denied,6174 ms
+12:34:32 JOIN,5,denied,6520 ms
+12:34:45 JOIN,1,denied,6173 ms
+12:34:53 JOIN,2,denied,6521 ms
+12:35:00 JOIN,3,denied,6175 ms

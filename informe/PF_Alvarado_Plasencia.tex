@@ -1,0 +1,451 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\graphicspath{{fig/}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,xleftmargin=2pt,xrightmargin=2pt}
+\renewcommand{\arraystretch}{1.15}
+\hyphenation{Node-RED Chirp-Stack mbpoll}
+\emergencystretch=2em
+\sloppy
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.9}
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{3}
+\newcommand{\pendiente}[1]{\textcolor{red}{\textbf{[PENDIENTE: #1]}}}
+
+\begin{document}
+
+\title{Del campo al ERP: una bomba y un tanque conectados hasta el mantenimiento en Odoo, en un banco de control real}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+Se armó en un banco de control un pequeño sistema de agua: una bomba cercana, conectada por cable, y un tanque lejano, conectado por radio. Los datos de los dos llegan a una sola pantalla y, cuando una alarma se mantiene, se crea sola una solicitud de mantenimiento en Odoo. El dato por cable tardó entre 1 y 2 segundos en verse; el dato por radio, entre 12 y 20 segundos. La protección de la bomba siguió funcionando con el cable de red desconectado. Con la alarma repetida no se duplicaron solicitudes. La presión y el nivel fueron simulados, porque el banco no tiene potenciómetros.
+\end{abstract}
+
+\begin{IEEEkeywords}
+pirámide CIM, Modbus TCP, OPC UA, LoRaWAN, MQTT, Node-RED, Odoo
+\end{IEEEkeywords}
+
+%--------------------------------------------------------------------
+\section{Introducción}
+En una planta, los aparatos que miden y mueven cosas están muy lejos, en todo sentido, de la oficina donde se decide qué reparar. Este proyecto recorre ese camino completo: desde un botón en un tablero hasta una orden de trabajo en un sistema de gestión.
+
+El caso es un sistema de agua con dos estaciones:
+\begin{itemize}
+\item \textbf{EB-01, la bomba B-101.} Está junto al cuarto de control. Interesa saber su presión y poder pararla. Se conecta \textbf{por cable}.
+\item \textbf{TR-01, el tanque de reserva.} Está a cientos de metros y no tiene cable de datos. Interesa su nivel y su temperatura. Se conecta \textbf{por radio}.
+\end{itemize}
+
+Hacen falta \textbf{dos caminos} porque las necesidades son distintas. La bomba necesita respuesta rápida y segura. El tanque solo necesita avisar cada cierto tiempo, y tender un cable hasta él costaría más. De aquí sale una regla: \emph{la protección de la bomba nunca depende de la radio ni de la computadora}.
+
+%--------------------------------------------------------------------
+\section{Marco teórico}
+\textbf{Pirámide CIM.} Es una forma de ordenar un sistema industrial en niveles según qué decide cada parte y con qué rapidez. Abajo están las señales del proceso y arriba la gestión de la empresa. La norma IEC 62264-1 define esta jerarquía y sitúa la gestión del mantenimiento en el nivel 3 \cite{iec62264}. En este trabajo se usan los nombres del curso: 0 Campo, 1 Control, 2 Supervisión, 3 MES (gestión de operaciones) y 4 ERP (gestión de la empresa).
+
+\textbf{PLC.} Es una computadora pequeña y resistente que lee entradas, decide y acciona salidas, una y otra vez, sin depender de otra máquina.
+
+\textbf{Modbus TCP.} Es un protocolo muy sencillo: un cliente pregunta y el PLC responde con números guardados en casillas llamadas registros, por el puerto 502 \cite{modbus}. El registro solo lleva un número; qué significa hay que saberlo de antemano.
+
+\textbf{OPC UA.} Entrega los mismos datos pero con nombre (por ejemplo \texttt{Bombeo.Presion}), con la hora en que se midieron y con una marca de calidad (\texttt{Good} si el dato es bueno). Está normalizado como IEC 62541 \cite{iec62541}.
+
+\textbf{LoRaWAN.} Es una red de radio de largo alcance y bajo consumo. El nodo envía mensajes cortos cada cierto tiempo. En la clase A, usada aquí, el nodo solo escucha justo después de enviar \cite{lorawan}. La banda y los canales dependen de la región; en Ecuador se usa el plan US915 \cite{rp002}.
+
+\textbf{MQTT y Node-RED.} MQTT es un sistema de mensajes por temas: unos publican y otros se suscriben, a través de un intermediario llamado \emph{broker}. Node-RED permite programar uniendo bloques y construir pantallas \cite{nodered}.
+
+\textbf{Odoo.} Es el sistema de gestión (ERP). Otros programas pueden crear registros en él mediante llamadas a su interfaz externa \cite{odoo}.
+
+%--------------------------------------------------------------------
+\section{Metodología}
+
+\subsection{Arquitectura y pirámide propia}
+El dato de la bomba sigue este camino: Controllino (PLC) $\rightarrow$ Modbus TCP $\rightarrow$ \texttt{opcua-py} $\rightarrow$ OPC UA $\rightarrow$ Node-RED. El del tanque sigue este otro: ESP32 PLC 14 $\rightarrow$ radio LoRaWAN $\rightarrow$ pasarela HT-M7603 $\rightarrow$ ChirpStack $\rightarrow$ MQTT $\rightarrow$ Node-RED. Node-RED muestra los dos y avisa a Odoo. La Fig.~\ref{fig:piramide} ubica cada elemento en su nivel.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{piramide.png}
+\caption{Pirámide CIM del sistema propio, con direcciones, puertos, protocolo de cada frontera y la decisión que se toma en cada nivel.}
+\label{fig:piramide}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.47\columnwidth}
+\includegraphics[width=\linewidth]{foto_banco.jpg}
+\caption{Banco 3 con la bomba en marcha (luz D0).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.47\columnwidth}
+\includegraphics[width=\linewidth]{foto_tablero.jpg}
+\caption{Computadora con el tablero, junto al banco.}
+\end{subfigure}
+\caption{Montaje: PLC, nodo con antena, pasarela, switch y cables Ethernet.}
+\label{fig:montaje}
+\end{figure}
+
+\subsection{Contrato de datos}
+Antes de programar se fijó qué significa cada dato (Tablas \ref{tab:modbus} y \ref{tab:mqtt}).
+
+\begin{table}[t]
+\caption{Registros del PLC de la bomba (Modbus) y su nombre en OPC UA}
+\label{tab:modbus}
+\centering\footnotesize
+\begin{tabular}{@{}cll@{}}
+\toprule
+Reg. & Significado & Nombre OPC UA\\
+\midrule
+0 & Presión, 0--1023 (0--10 bar) & \texttt{Bombeo.Presion}\\
+1 & Bomba realmente en marcha & \texttt{Bombeo.BombaMarcha}\\
+4 & Orden de la bomba & \texttt{Bombeo.Bomba}\\
+5 & Alarma & \texttt{Bombeo.Alarma}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Temas MQTT del proyecto (broker 192.168.1.50:1883)}
+\label{tab:mqtt}
+\centering\footnotesize
+\begin{tabular}{@{}p{4.6cm}p{3.4cm}@{}}
+\toprule
+Tema & Contenido\\
+\midrule
+\url{application/+/device/+/event/up} & Mensaje decodificado\\
+\texttt{planta/lorawan/...} & Nivel, temperatura, alarma, calidad de radio\\
+\texttt{planta/bombeo/...} & Presión, bomba, alarma\\
+\texttt{planta/erp/solicitud} & Aviso de cada solicitud creada\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El tanque envía una trama de 9 bytes cada 30 segundos con temperatura, nivel, dos bits de alarma y la hora del nodo. Hay alarma si el nivel sale de 20--90~\% o la temperatura de 5--30~\textdegree C. Se eligió 30 segundos para poder demostrarlo en clase sin esperas largas. Un nodo así no transmite sin parar porque gasta energía y ocupa un canal que se comparte \cite{rp002}.
+
+\subsection{Lógica de la bomba}
+El Controllino repite en cada ciclo: lee los botones (I16 marcha, I17 paro, I18 rearme) y la presión. Si la presión supera 818 cuentas (8,0 bar), para la bomba y deja la alarma \emph{enclavada}, es decir, fija. Solo se quita con I18 y con la presión bajo 716 cuentas (7,0 bar). Esta lógica vive en el PLC, haya o no un cliente conectado.
+
+\subsection{Qué fue real y qué se simuló}
+Fueron reales los dos PLC, los botones, los relés, las luces, la red, la radio, la pasarela y todos los programas. El banco no tiene potenciómetros, así que la \textbf{presión y el nivel se escribieron por el puerto serie} (el docente lo aceptó). La temperatura es un valor fijo de 20~\textdegree C. Tampoco hay reloj DS3231: la hora del nodo la lleva el reloj interno del ESP32, que se pone desde la computadora.
+
+%--------------------------------------------------------------------
+\section{Resultados}
+Todos los ensayos se hicieron el 21 de diciembre de 2026 en el banco 3.
+
+\subsection{Recorrido de los dos datos}
+La Tabla \ref{tab:recorrido} muestra que cada dato se vio igual en todos los puntos por donde pasa.
+
+\begin{table}[t]
+\caption{Recorrido de los datos y solicitudes (Tabla PF.7)}
+\label{tab:recorrido}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Dato y punto de observación & ¿Se ve? & Valor leído\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Presión (bomba)}}\\
+Controllino, con \texttt{mbpoll} & Sí & 409 y 716\\
+\texttt{opcua-py}, con UaExpert & Sí & 409 y 716\\
+Tablero de Node-RED & Sí & 4 y 7 bar\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Nivel (tanque)}}\\
+ChirpStack, objeto decodificado & Sí & 15 \%\\
+Broker, con \texttt{mosquitto\_sub} & Sí & 15\\
+Tablero de Node-RED & Sí & 15 \%\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Solicitudes en Odoo}}\\
+Alarma de la bomba & Sí & B-101, prioridad 3\\
+Alarma del tanque & Sí & TR-01, prioridad 2\\
+Alarma repetida & Sí & No se duplica\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fase 1: el PLC por Modbus TCP}
+Con la herramienta \texttt{mbpoll} se leyó 409 con 4 bar y 716 con 7 bar. Al escribir un 1 en el registro 4 la bomba arrancó (el registro 1 pasó a 1), y con 0 se paró. La captura de red, tomada con Wireshark y leída aquí con \texttt{tshark}, muestra una lectura cada segundo (función 3) y las órdenes de escritura (función 6). PC es 192.168.10.1 y PLC es 192.168.10.11:
+
+\begin{lstlisting}
+s       origen -> destino   mensaje
+0.0247  PC -> PLC   consulta   FC3 (leer)
+0.0259  PLC -> PC   respuesta  FC3
+0.0263  PC -> PLC   consulta   FC6 (escribir)
+0.0276  PLC -> PC   respuesta  FC6
+1.0281  PC -> PLC   consulta   FC3 (leer)
+\end{lstlisting}
+
+La prueba más importante fue con el \textbf{cable de red desconectado} (Tabla \ref{tab:sinred}): la bomba arrancó, paró, se protegió y se rearmó sin computadora.
+
+\begin{table}[t]
+\caption{Prueba sin cable de red (cable fuera de 14:05:18 a 14:06:55)}
+\label{tab:sinred}
+\centering\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Hora & Lo que hizo el PLC\\
+\midrule
+14:05:28 & Marcha con I16\\
+14:05:35 & Paro con I17\\
+14:05:41 & Marcha con I16\\
+14:05:49 & Presión 8,5 bar: para la bomba y activa la alarma\\
+14:06:01 & Presión 6 bar: la alarma sigue fija\\
+14:06:45 & Rearme con I18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fase 2: OPC UA y UaExpert}
+El objeto \texttt{Bombeo} apareció con sus cuatro variables de solo lectura y estado \texttt{Good} (Fig.~\ref{fig:opcua}). Al intentar escribir \texttt{Bombeo.Bomba} desde UaExpert, el servidor respondió \texttt{BadUserAccessDenied} (acceso denegado) y el relé no se movió: esta pasarela solo sube datos.
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[t]{0.56\textwidth}
+\includegraphics[width=\linewidth]{ua_arbol.jpg}
+\caption{Árbol \texttt{Objects} $\rightarrow$ \texttt{Bombeo} y variables en la vista de datos.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.33\textwidth}
+\includegraphics[width=\linewidth]{ua_nodeid.jpg}
+\caption{Atributos: \texttt{ns=2;s=Bombeo.Presion}.}
+\end{subfigure}
+
+\smallskip
+\begin{subfigure}[t]{0.56\textwidth}
+\includegraphics[width=\linewidth]{ua_dav7.jpg}
+\caption{La presión cambió a 716 (7 bar).}
+\end{subfigure}
+
+\smallskip
+\begin{subfigure}[t]{0.92\textwidth}
+\includegraphics[width=\linewidth]{ua_escritura.jpg}
+\caption{Escritura rechazada: \texttt{BadUserAccessDenied}.}
+\end{subfigure}
+\caption{Capturas del cliente OPC UA UaExpert.}
+\label{fig:opcua}
+\end{figure*}
+
+\subsection{Fase 3: el tanque por radio}
+La pasarela apareció en línea cuando se le puso una dirección IP fija (192.168.10.70). El nodo se unió a la red (evento \texttt{join}) y sus mensajes llegaron decodificados (Fig.~\ref{fig:chirpstack}). La señal fue fuerte, con una potencia recibida de $-17$ a $-21$ dBm y una relación señal/ruido de 13 a 14 dB, porque todo estaba en el mismo laboratorio.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[c]{0.50\textwidth}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{cs_pasarela.jpg}
+\caption{Pasarela física en línea (la fuera de línea es del banco virtual).}
+\end{subfigure}
+
+\smallskip
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{cs_union.jpg}
+\caption{Unión del nodo y mensajes ascendentes.}
+\end{subfigure}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.30\textwidth}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{cs_objeto.jpg}
+\caption{Objeto decodificado. Se tomó antes de poner la hora al nodo; por eso \texttt{ts\_nodo} es 0.}
+\end{subfigure}
+\end{minipage}
+\caption{ChirpStack.}
+\label{fig:chirpstack}
+\end{figure*}
+
+El decodificador, cargado en el perfil del dispositivo, convierte los 9 bytes en valores con nombre:
+
+\begin{lstlisting}[language=Java]
+return { data: {
+  temperatura: ((b[1] << 8) | b[2]) / 10.0,
+  nivel:       ((b[3] << 8) | b[4]) / 10.0,
+  alarma_temp:  ((b[0] >> 3) & 0x01) === 1,
+  alarma_nivel: ((b[0] >> 2) & 0x01) === 1,
+  ts_nodo: ts,
+  ts_iso: new Date(ts * 1000).toISOString()
+}};
+\end{lstlisting}
+
+\subsection{Fase 4: un solo tablero}
+El tablero junta los dos caminos y muestra la \textbf{antigüedad} de cada dato, es decir, cuántos segundos han pasado desde que se midió (Fig.~\ref{fig:tablero}). Si pasa del límite, escribe «SIN DATOS». El límite de la bomba es 5~s, porque su dato se renueva cada uno o dos segundos. El del tanque es 75~s: tolera que se pierda un envío (60~s) y deja un margen; si se pierden dos seguidos, avisa. Los dos flujos de Node-RED se muestran en la Fig.~\ref{fig:flujos}.
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[t]{0.98\textwidth}
+\centering
+\includegraphics[width=0.48\linewidth]{tab_unico.jpg}
+\caption{Una sola página con los dos grupos, la antigüedad del tanque ya con la hora del nodo y la última solicitud.}
+\end{subfigure}
+
+\smallskip
+\begin{subfigure}[t]{0.34\textwidth}
+\includegraphics[width=\linewidth]{tab_sincable.jpg}
+\caption{Sin el cable del PLC: la bomba queda «SIN DATOS».}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.25\textwidth}
+\includegraphics[width=\linewidth]{tab_tanque_sindatos.jpg}
+\caption{Nodo detenido: el tanque queda «SIN DATOS».}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.25\textwidth}
+\includegraphics[width=\linewidth]{tab_bomba.jpg}
+\caption{En ese mismo momento la bomba sigue al día.}
+\end{subfigure}
+\caption{Tablero de Node-RED.}
+\label{fig:tablero}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[t]{0.40\textwidth}
+\includegraphics[width=\linewidth]{nr_supervision.jpg}
+\caption{Pestaña «Supervisión» (nivel 2).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.57\textwidth}
+\includegraphics[width=\linewidth]{nr_gestion.jpg}
+\caption{Pestaña «Gestión» (nivel 3): reglas R1 y R2.}
+\end{subfigure}
+\caption{Flujos de Node-RED.}
+\label{fig:flujos}
+\end{figure*}
+
+\subsection{Fase 5: solicitudes en Odoo}
+Se crearon dos equipos, B-101 y TR-01. Hay dos reglas:
+\begin{itemize}
+\item \textbf{R1:} si la alarma de la bomba dura más de 10~s, se crea una solicitud para B-101, con prioridad 3.
+\item \textbf{R2:} si un mensaje del tanque trae una alarma, se crea una solicitud para TR-01, con prioridad 2.
+\end{itemize}
+Antes de crear, Node-RED pregunta a Odoo cuántas solicitudes abiertas tiene ese equipo (\texttt{search\_count}). Solo si la respuesta es cero, la crea. El ensayo completo está en la Fig.~\ref{fig:ciclo}, y los campos de una solicitud en la Fig.~\ref{fig:campos}.
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[t]{0.32\textwidth}\includegraphics[width=\linewidth]{od_c0.jpg}\caption{Antes: sin solicitudes.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\includegraphics[width=\linewidth]{od_c1.jpg}\caption{Alarma del tanque: una.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\includegraphics[width=\linewidth]{od_c2.jpg}\caption{Alarma sostenida: sigue una.}\end{subfigure}
+
+\smallskip
+\begin{subfigure}[t]{0.32\textwidth}\includegraphics[width=\linewidth]{od_c3.jpg}\caption{Alarma de la bomba: dos.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\includegraphics[width=\linewidth]{od_c4.jpg}\caption{Se cierra la del tanque.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\includegraphics[width=\linewidth]{od_c5.jpg}\caption{Alarma otra vez: una nueva.}\end{subfigure}
+\caption{Tablero de solicitudes de Odoo en cada paso del ensayo.}
+\label{fig:ciclo}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[c]{0.34\textwidth}
+\includegraphics[width=\linewidth]{od_equipos.jpg}
+\caption{Equipos B-101 y TR-01.}
+\end{subfigure}\hfill
+\begin{subfigure}[c]{0.58\textwidth}
+\includegraphics[width=\linewidth]{od_campos.jpg}
+\caption{Solicitud: equipo, tipo, prioridad y descripción.}
+\end{subfigure}
+\caption{Equipos y detalle de una solicitud.}
+\label{fig:campos}
+\end{figure*}
+
+\subsection{Fase 6: tiempos y fallos provocados}
+Se midió cuánto tarda un valor en llegar a Node-RED desde que la computadora lo envía al PLC (Tabla \ref{tab:tiempos}).
+
+\begin{table}[t]
+\caption{Tiempo hasta que Node-RED publica el dato}
+\label{tab:tiempos}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Camino & Mediciones (s) & Rango\\
+\midrule
+Cable (bomba) & 1,9; 2,0; 2,0; 1,0; 1,0 & 1 a 2 s\\
+Radio (tanque) & 17,8; 20,0; 12,0 & 12 a 20 s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Al desconectar el cable del PLC, UaExpert \textbf{siguió mostrando} la presión como \texttt{Good}; solo la hora de origen quedó detenida. El tablero sí avisó «SIN DATOS», porque mira esa hora y no solo la calidad. Al reconectar, los valores volvieron en unos 4~s. Al detener el nodo del tanque, su grupo pasó a «SIN DATOS» y el de la bomba siguió al día.
+
+%--------------------------------------------------------------------
+\clearpage % las figuras de resultados quedan antes del análisis
+\section{Análisis y discusión}
+
+\subsection{Preguntas de análisis}
+\textbf{1) ¿Qué camino es más rápido y por qué?} El cable: 1 a 2~s contra 12 a 20~s. En el cable se espera casi solo a que la pasarela OPC UA vuelva a preguntar al PLC (cada segundo). En la radio se espera al siguiente envío del nodo (cada 30~s). Coincide con lo anticipado.
+
+\textbf{2) ¿Qué pasa al desconectar el PLC?} UaExpert mantiene el último valor con \texttt{Good}; el tablero avisa «SIN DATOS»; Odoo no tiene regla para la falta de datos, así que solo recibiría alarmas. La bomba siguió protegida porque la decisión se toma dentro del PLC. Lo anticipado se cumplió en el tablero, pero \textbf{no} en UaExpert, donde se esperaba \texttt{Bad}.
+
+\textbf{3) ¿Por qué no se duplican las solicitudes?} Porque antes de crear se cuenta si ya hay una abierta para ese equipo. Sin esa pregunta, con una alarma de media hora el tanque habría creado una solicitud por cada mensaje: unas 60.
+
+\textbf{4) ¿Qué nivel toma cada decisión?} Parar la bomba por sobrepresión: el Controllino, nivel 1. Declarar «sin datos»: el tablero de Node-RED, nivel 2. Crear la solicitud: las reglas de Node-RED, nivel 3. Dar por reparado el equipo: una persona en Odoo, nivel 4.
+
+\subsection{Preguntas de discusión}
+\textbf{1) Una orden baja, un dato sube.} Hoy el sistema solo sube datos. Para que Odoo bloquee la bomba mientras hay una solicitud abierta, la orden tendría que bajar así: Odoo (4) $\rightarrow$ Node-RED (3) $\rightarrow$ OPC UA con permiso de escritura y usuario identificado (2) $\rightarrow$ un registro de bloqueo en el PLC (1), que es quien decide. No debe ir por LoRaWAN: el nodo solo escucha después de enviar, la orden podría tardar o perderse, y una protección no puede depender de eso.
+
+\textbf{2) OPC UA como punto único.} El PLC atiende un solo cliente Modbus, y ese cliente es la pasarela. Se gana que muchos programas lean los datos, con nombre, hora y calidad, sin tocar el PLC. Se pierde que, si \texttt{opcua-py} cae, el tablero, UaExpert y la regla R1 se quedan sin datos de la bomba, aunque la protección sigue. Leer el PLC directamente desde Node-RED usa menos piezas, pero deja fuera a los demás clientes.
+
+\textbf{3) ¿Dónde termina el nivel 2 y empieza el 3?} Criterio propuesto, apoyado en IEC 62264-1 \cite{iec62264}: si la función sirve para \emph{vigilar o actuar sobre el proceso ahora}, va en el nivel 2; si sirve para \emph{organizar trabajo o llevar historial}, va en el nivel 3. Así, un promedio móvil de la presión para la pantalla va en el 2; un contador de horas de marcha para programar mantenimiento, en el 3; y un aviso inmediato al operador, en el 2.
+
+%--------------------------------------------------------------------
+\section{Conclusiones}
+\begin{enumerate}
+\item La protección debe estar en el PLC. Con el cable desconectado, la bomba arrancó, paró, se disparó a 8,5 bar y se rearmó con I18.
+\item Un dato marcado como bueno puede ser viejo. UaExpert siguió en \texttt{Good} sin el PLC; la antigüedad calculada con la hora de origen sí lo delató.
+\item La radio sirve para vigilar, no para mandar. Tardó de 12 a 20~s, frente a 1 a 2~s del cable.
+\item Preguntar antes de crear evita duplicados. La alarma sostenida dejó una sola solicitud, y tras cerrarla una alarma nueva sí creó otra.
+\end{enumerate}
+
+\subsection*{Observaciones que se declaran}
+\begin{itemize}
+\item Presión y nivel simulados; temperatura fija; sin DS3231. Las pruebas de radio anteriores a las 14:43 usaron la hora de llegada a ChirpStack.
+\item Trabajo individual, en el banco 3. Cliente OPC UA: UaExpert.
+\item El nodo se detuvo reteniéndolo en reinicio por USB, sin quitarle la alimentación.
+\item Tras reiniciar \texttt{opcua-py}, Node-RED no entregó datos hasta volver a desplegar los flujos.
+\item Las dos predicciones previas las redactó un asistente de IA a pedido del autor.
+\item Se usó un asistente de IA (Claude) para ayudar a programar, registrar las evidencias y redactar el borrador de este informe. Los ensayos se hicieron en el banco real.
+\end{itemize}
+
+%--------------------------------------------------------------------
+\begin{thebibliography}{00}
+\bibitem{iec62264} International Electrotechnical Commission, \emph{IEC 62264-1:2013, Enterprise-control system integration -- Part 1: Models and terminology}. Ginebra, Suiza: IEC, 2013.
+\bibitem{modbus} Modbus Organization, \emph{MODBUS Messaging on TCP/IP Implementation Guide V1.0b}, 2006. [En línea]. Disponible en: \url{https://modbus.org}
+\bibitem{iec62541} International Electrotechnical Commission, \emph{IEC 62541, OPC Unified Architecture}, partes 3, 4 y 6. Ginebra, Suiza: IEC, 2020.
+\bibitem{lorawan} LoRa Alliance Technical Committee, \emph{LoRaWAN L2 1.0.4 Specification (TS001-1.0.4)}. Fremont, CA, EE.~UU.: LoRa Alliance, 2020.
+\bibitem{rp002} LoRa Alliance Technical Committee, \emph{LoRaWAN Regional Parameters RP002-1.0.4}. Fremont, CA, EE.~UU.: LoRa Alliance, 2022.
+\bibitem{nodered} OpenJS Foundation, \emph{Node-RED Documentation}. [En línea]. Disponible en: \url{https://nodered.org/docs/}
+\bibitem{odoo} Odoo S.A., «External API», \emph{Odoo 17.0 Developer Documentation}. [En línea]. Disponible en: \url{https://www.odoo.com/documentation/17.0/developer/reference/external_api.html}
+\end{thebibliography}
+
+%--------------------------------------------------------------------
+\appendices
+\section{Trazabilidad (Tabla PF.8)}
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}p{2.3cm}cp{2.2cm}p{2.3cm}@{}}
+\toprule
+Elemento & Nivel & Protocolo & Evidencia\\
+\midrule
+PLC de bombeo & 1 & Modbus TCP 502 & Fase 1, Tabla \ref{tab:sinred}\\
+Servidor OPC UA & 2 & OPC UA 4840 & Fig.~\ref{fig:opcua}\\
+UaExpert & 2 & OPC UA & Fig.~\ref{fig:opcua}\\
+Nodo del tanque & 1 & LoRaWAN US915 & Fig.~\ref{fig:chirpstack}\\
+Pasarela y ChirpStack & 2 & UDP 1700, MQTT & Fig.~\ref{fig:chirpstack}\\
+Node-RED & 2 y 3 & OPC UA, MQTT, JSON-RPC & Figs.~\ref{fig:tablero}, \ref{fig:flujos}\\
+Odoo & 4 & JSON-RPC 8069 & Figs.~\ref{fig:ciclo}, \ref{fig:campos}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Repositorio}
+Programas, modelo, flujos, evidencias y guía de réplica (\texttt{README.md}), sin claves ni contraseñas:\\
+\url{https://github.com/chino111160/Proyecto-final-en-el-banco-presencial}
+\end{document}

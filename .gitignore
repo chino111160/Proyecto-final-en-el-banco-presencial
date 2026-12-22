@@ -1,0 +1,24 @@
+credenciales.h
+.env
+pf_odoo.json
+*_cred.json
+respaldo/
+__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+
+respaldo_firmware/*.bin
+
+# Los registros del banco son evidencias; *.log solo debe excluir los de LaTeX
+!evidencias/**/*.log
+# Archivos temporales de Word
+~$*
+
+# Documentos personales de consulta: se quedan en la carpeta, fuera del repositorio
+/PROCESO_banco_presencial.pdf
+/ARQUITECTURA_red_presencial.pdf
+/CONEXIONES_banco_presencial.pdf
+/PREGUNTAS_clase_barbecho.pdf
+/Proyecto final en el banco presencial.docx

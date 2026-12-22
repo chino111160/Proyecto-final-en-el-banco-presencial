@@ -1,0 +1,17 @@
+﻿14:05:18 cable fuera (el PLC no responde al ping)
+14:05:48 presion simulada -> 8.5 bar por USB
+14:06:00 presion simulada -> 6.0 bar por USB
+14:06:55 cable puesto otra vez (el PLC responde)
+
+--- Cambios que informo el Controllino por USB (orden: I16=1, I17=0; alarma: disparo y rearme I18)
+14:05:15 [SIM] crudo=614 presion=614 orden=0 alarma=0 cliente=1
+14:05:28 [SIM] crudo=614 presion=614 orden=1 alarma=0 cliente=1
+14:05:35 [SIM] crudo=614 presion=614 orden=0 alarma=0 cliente=1
+14:05:41 [SIM] crudo=614 presion=614 orden=1 alarma=0 cliente=1
+14:05:48 >> enviado: 8.5
+14:05:48 Presion simulada: 8.5 bar
+14:05:49 [SIM] crudo=870 presion=870 orden=0 alarma=1 cliente=1
+14:06:00 >> enviado: 6
+14:06:00 Presion simulada: 6.0 bar
+14:06:01 [SIM] crudo=614 presion=614 orden=0 alarma=1 cliente=1
+14:06:45 [SIM] crudo=614 presion=614 orden=0 alarma=0 cliente=1

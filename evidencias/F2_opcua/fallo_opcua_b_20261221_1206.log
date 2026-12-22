@@ -1,0 +1,11 @@
+12:06:44.3  Presion=614  estado=Good  sello=congelado  marca_origen=12:05:55.7
+12:06:44.3  BombaMarcha=0  estado=Good  sello=congelado  marca_origen=12:05:55.7
+12:06:44.3  Bomba=0  estado=Good  sello=congelado  marca_origen=12:05:55.7
+12:06:44.3  Alarma=1  estado=Good  sello=congelado  marca_origen=12:05:55.7
+12:06:44.3  >> dato perdido
+12:07:12.8  Presion=614  estado=Good  sello=al dia  marca_origen=12:07:12.8
+12:07:12.8  BombaMarcha=0  estado=Good  sello=al dia  marca_origen=12:07:12.8
+12:07:12.8  Bomba=0  estado=Good  sello=al dia  marca_origen=12:07:12.8
+12:07:12.9  Alarma=1  estado=Good  sello=al dia  marca_origen=12:07:12.8
+12:07:12.9  >> dato recuperado
+12:07:22.9  fin del registro

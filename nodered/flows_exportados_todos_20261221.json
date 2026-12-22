@@ -1,0 +1,1834 @@
+[
+ {
+  "id": "f6f2187d.f17ca8",
+  "type": "tab",
+  "label": "Flow 1",
+  "disabled": true,
+  "info": ""
+ },
+ {
+  "id": "0f7a963f24bf3a29",
+  "type": "modbus-client",
+  "name": "modbus-sim",
+  "clienttype": "tcp",
+  "bufferCommands": true,
+  "stateLogEnabled": false,
+  "queueLogEnabled": false,
+  "failureLogEnabled": true,
+  "tcpHost": "172.28.0.30",
+  "tcpPort": "5020",
+  "tcpType": "DEFAULT",
+  "serialPort": "/dev/ttyUSB",
+  "serialType": "RTU-BUFFERD",
+  "serialBaudrate": 9600,
+  "serialDatabits": 8,
+  "serialStopbits": 1,
+  "serialParity": "none",
+  "serialConnectionDelay": 100,
+  "serialAsciiResponseStartDelimiter": "0x3A",
+  "unit_id": 1,
+  "commandDelay": 1,
+  "clientTimeout": 1000,
+  "reconnectOnTimeout": true,
+  "reconnectTimeout": 2000,
+  "parallelUnitIdsAllowed": true,
+  "showErrors": false,
+  "showWarnings": true,
+  "showLogs": true
+ },
+ {
+  "id": "cdf11db0ff9cab51",
+  "type": "OpcUa-Endpoint",
+  "name": "",
+  "endpoint": "opc.tcp://172.28.0.21:4840",
+  "secpol": "None",
+  "secmode": "None",
+  "none": true,
+  "login": false,
+  "usercert": false,
+  "usercertificate": "",
+  "userprivatekey": ""
+ },
+ {
+  "id": "3cc11d24.ff01a2",
+  "type": "comment",
+  "z": "f6f2187d.f17ca8",
+  "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+  "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+  "x": 350,
+  "y": 80,
+  "wires": []
+ },
+ {
+  "id": "f046751ed897c574",
+  "type": "modbus-read",
+  "z": "f6f2187d.f17ca8",
+  "name": "Lectura Tanque",
+  "topic": "",
+  "showStatusActivities": false,
+  "logIOActivities": false,
+  "showErrors": false,
+  "showWarnings": true,
+  "unitid": "",
+  "dataType": "HoldingRegister",
+  "adr": "0",
+  "quantity": "3",
+  "rate": "",
+  "rateUnit": "",
+  "delayOnStart": false,
+  "enableDeformedMessages": false,
+  "startDelayTime": "",
+  "server": "0f7a963f24bf3a29",
+  "useIOFile": false,
+  "ioFile": "",
+  "useIOForPayload": false,
+  "emptyMsgOnFail": false,
+  "x": 220,
+  "y": 300,
+  "wires": [
+   [
+    "b2748f554469a34d"
+   ],
+   []
+  ]
+ },
+ {
+  "id": "b2748f554469a34d",
+  "type": "debug",
+  "z": "f6f2187d.f17ca8",
+  "name": "debug 1",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "false",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 660,
+  "y": 300,
+  "wires": []
+ },
+ {
+  "id": "cf3a33d21e96de76",
+  "type": "OpcUa-Client",
+  "z": "f6f2187d.f17ca8",
+  "endpoint": "cdf11db0ff9cab51",
+  "action": "read",
+  "deadbandtype": "a",
+  "deadbandvalue": 1,
+  "time": 10,
+  "timeUnit": "s",
+  "certificate": "n",
+  "localfile": "",
+  "localkeyfile": "",
+  "securitymode": "None",
+  "securitypolicy": "None",
+  "useTransport": false,
+  "maxChunkCount": 1,
+  "maxMessageSize": 8192,
+  "receiveBufferSize": 8192,
+  "sendBufferSize": 8192,
+  "setstatusandtime": false,
+  "keepsessionalive": false,
+  "name": "Leer Tanque1",
+  "applicationName": "",
+  "applicationUri": "",
+  "x": 660,
+  "y": 440,
+  "wires": [
+   [
+    "b2748f554469a34d",
+    "func_consolidar_001"
+   ],
+   [],
+   []
+  ]
+ },
+ {
+  "id": "4995e445a1baf041",
+  "type": "inject",
+  "z": "f6f2187d.f17ca8",
+  "name": "",
+  "props": [
+   {
+    "p": "payload"
+   },
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": false,
+  "onceDelay": 0.1,
+  "topic": "",
+  "payload": "",
+  "payloadType": "date",
+  "x": 210,
+  "y": 420,
+  "wires": [
+   [
+    "8cf12825a5d6734c"
+   ]
+  ]
+ },
+ {
+  "id": "8cf12825a5d6734c",
+  "type": "OpcUa-Browser",
+  "z": "f6f2187d.f17ca8",
+  "endpoint": "cdf11db0ff9cab51",
+  "item": "",
+  "datatype": "",
+  "topic": "ns=2;i=1",
+  "items": [],
+  "name": "",
+  "x": 170,
+  "y": 620,
+  "wires": [
+   [
+    "b2748f554469a34d"
+   ]
+  ]
+ },
+ {
+  "id": "53dc1c5e11f4e42c",
+  "type": "inject",
+  "z": "f6f2187d.f17ca8",
+  "name": "Leer Tanque1",
+  "props": [
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "10",
+  "crontab": "",
+  "once": false,
+  "onceDelay": 0.1,
+  "topic": "ns=2;i=2",
+  "x": 650,
+  "y": 660,
+  "wires": [
+   [
+    "cf3a33d21e96de76"
+   ]
+  ]
+ },
+ {
+  "id": "temp_inject_001",
+  "type": "inject",
+  "z": "f6f2187d.f17ca8",
+  "name": "Leer Temperatura",
+  "props": [
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "10",
+  "crontab": "",
+  "once": false,
+  "onceDelay": 0.1,
+  "topic": "ns=2;i=3",
+  "x": 470,
+  "y": 580,
+  "wires": [
+   [
+    "cf3a33d21e96de76"
+   ]
+  ]
+ },
+ {
+  "id": "valv_inject_001",
+  "type": "inject",
+  "z": "f6f2187d.f17ca8",
+  "name": "Leer Valvula",
+  "props": [
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "10",
+  "crontab": "",
+  "once": false,
+  "onceDelay": 0.1,
+  "topic": "ns=2;i=4",
+  "x": 460,
+  "y": 640,
+  "wires": [
+   [
+    "cf3a33d21e96de76"
+   ]
+  ]
+ },
+ {
+  "id": "func_consolidar_001",
+  "type": "function",
+  "z": "f6f2187d.f17ca8",
+  "name": "Consolidar Tanque1 JSON",
+  "func": "var ctx = flow.get('tanque1') || {};\nif (msg.topic === 'ns=2;i=2') ctx.nivel = msg.payload;\nif (msg.topic === 'ns=2;i=3') ctx.temperatura = msg.payload;\nif (msg.topic === 'ns=2;i=4') ctx.valvula = msg.payload;\nflow.set('tanque1', ctx);\nmsg.payload = ctx;\nmsg.topic = 'ot/nodered/tanque1';\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 700,
+  "y": 460,
+  "wires": [
+   [
+    "mqtt_out_001"
+   ]
+  ]
+ },
+ {
+  "id": "mqtt_broker_001",
+  "type": "mqtt-broker",
+  "name": "mosquitto",
+  "broker": "172.28.0.60",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true
+ },
+ {
+  "id": "mqtt_out_001",
+  "type": "mqtt out",
+  "z": "f6f2187d.f17ca8",
+  "name": "Publicar Tanque1",
+  "topic": "",
+  "qos": "0",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "mqtt_broker_001",
+  "x": 920,
+  "y": 460,
+  "wires": []
+ },
+ {
+  "id": "mqtt_in_001",
+  "type": "mqtt in",
+  "z": "f6f2187d.f17ca8",
+  "name": "Suscriptor ot/nodered/#",
+  "topic": "ot/nodered/#",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "mqtt_broker_001",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 700,
+  "y": 540,
+  "wires": [
+   [
+    "debug_mqtt_001"
+   ]
+  ]
+ },
+ {
+  "id": "debug_mqtt_001",
+  "type": "debug",
+  "z": "f6f2187d.f17ca8",
+  "name": "debug MQTT",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "true",
+  "targetType": "full",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 920,
+  "y": 540,
+  "wires": []
+ },
+ {
+  "id": "pf_sup",
+  "type": "tab",
+  "label": "Supervisión",
+  "disabled": false,
+  "info": "Nivel 2. OPC UA y LoRaWAN -> MQTT y tablero «Planta».\nAutor: Efraín Adolfo Alvarado Plasencia"
+ },
+ {
+  "id": "pf_ges",
+  "type": "tab",
+  "label": "Gestión",
+  "disabled": false,
+  "info": "Nivel 3. Reglas R1 y R2 -> solicitudes de mantenimiento en Odoo.\nAutor: Efraín Adolfo Alvarado Plasencia"
+ },
+ {
+  "id": "pf_broker",
+  "type": "mqtt-broker",
+  "name": "tab-broker",
+  "broker": "192.168.1.50",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true
+ },
+ {
+  "id": "pf_ua",
+  "type": "OpcUa-Endpoint",
+  "name": "opcua-py",
+  "endpoint": "opc.tcp://172.28.0.21:4840/lab/",
+  "secpol": "None",
+  "secmode": "None",
+  "none": true,
+  "login": false,
+  "usercert": false,
+  "usercertificate": "",
+  "userprivatekey": ""
+ },
+ {
+  "id": "pf_ui",
+  "type": "ui-base",
+  "name": "Planta",
+  "path": "/dashboard",
+  "includeClientData": true,
+  "acceptsClientConfig": [
+   "ui-notification",
+   "ui-control"
+  ],
+  "showPathInSidebar": false,
+  "navigationStyle": "default",
+  "titleBarStyle": "default"
+ },
+ {
+  "id": "pf_tema",
+  "type": "ui-theme",
+  "name": "Planta",
+  "colors": {
+   "surface": "#ffffff",
+   "primary": "#1a6f65",
+   "bgPage": "#eeeeee",
+   "groupBg": "#ffffff",
+   "groupOutline": "#cccccc"
+  },
+  "sizes": {
+   "density": "default",
+   "pagePadding": "12px",
+   "groupGap": "12px",
+   "groupBorderRadius": "4px",
+   "widgetGap": "12px"
+  }
+ },
+ {
+  "id": "pf_pag",
+  "type": "ui-page",
+  "name": "Planta",
+  "ui": "pf_ui",
+  "path": "/planta",
+  "icon": "factory",
+  "layout": "grid",
+  "theme": "pf_tema",
+  "order": 1,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "pf_g_bom",
+  "type": "ui-group",
+  "name": "EB-01 Bombeo",
+  "page": "pf_pag",
+  "width": "4",
+  "height": "1",
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "pf_g_tan",
+  "type": "ui-group",
+  "name": "TR-01 Tanque",
+  "page": "pf_pag",
+  "width": "4",
+  "height": "1",
+  "order": 2,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "pf_g_erp",
+  "type": "ui-group",
+  "name": "ERP · Odoo",
+  "page": "pf_pag",
+  "width": "4",
+  "height": "1",
+  "order": 3,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "pf_c1",
+  "type": "comment",
+  "z": "pf_sup",
+  "x": 190,
+  "y": 40,
+  "wires": [],
+  "name": "Camino cableado: OPC UA -> planta/bombeo/...",
+  "info": ""
+ },
+ {
+  "id": "pf_sus",
+  "type": "inject",
+  "z": "pf_sup",
+  "x": 140,
+  "y": 120,
+  "wires": [
+   [
+    "pf_it_presion",
+    "pf_it_marcha",
+    "pf_it_orden",
+    "pf_it_alarma"
+   ]
+  ],
+  "name": "suscribir al arrancar",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "3",
+  "topic": "",
+  "payload": "",
+  "payloadType": "str"
+ },
+ {
+  "id": "pf_it_presion",
+  "type": "OpcUa-Item",
+  "z": "pf_sup",
+  "x": 380,
+  "y": 80,
+  "wires": [
+   [
+    "pf_subs"
+   ]
+  ],
+  "item": "ns=2;s=Bombeo.Presion",
+  "datatype": "UInt16",
+  "value": "",
+  "name": "Presion"
+ },
+ {
+  "id": "pf_it_marcha",
+  "type": "OpcUa-Item",
+  "z": "pf_sup",
+  "x": 380,
+  "y": 120,
+  "wires": [
+   [
+    "pf_subs"
+   ]
+  ],
+  "item": "ns=2;s=Bombeo.BombaMarcha",
+  "datatype": "UInt16",
+  "value": "",
+  "name": "BombaMarcha"
+ },
+ {
+  "id": "pf_it_orden",
+  "type": "OpcUa-Item",
+  "z": "pf_sup",
+  "x": 380,
+  "y": 160,
+  "wires": [
+   [
+    "pf_subs"
+   ]
+  ],
+  "item": "ns=2;s=Bombeo.Bomba",
+  "datatype": "UInt16",
+  "value": "",
+  "name": "Bomba"
+ },
+ {
+  "id": "pf_it_alarma",
+  "type": "OpcUa-Item",
+  "z": "pf_sup",
+  "x": 380,
+  "y": 200,
+  "wires": [
+   [
+    "pf_subs"
+   ]
+  ],
+  "item": "ns=2;s=Bombeo.Alarma",
+  "datatype": "UInt16",
+  "value": "",
+  "name": "Alarma"
+ },
+ {
+  "id": "pf_subs",
+  "type": "OpcUa-Client",
+  "z": "pf_sup",
+  "x": 580,
+  "y": 120,
+  "wires": [
+   [
+    "pf_val"
+   ],
+   []
+  ],
+  "endpoint": "pf_ua",
+  "action": "subscribe",
+  "deadbandtype": "a",
+  "deadbandvalue": 1,
+  "time": 1,
+  "timeUnit": "s",
+  "certificate": "n",
+  "localfile": "",
+  "localkeyfile": "",
+  "securitymode": "None",
+  "securitypolicy": "None",
+  "useTransport": false,
+  "maxChunkCount": 1,
+  "maxMessageSize": 8192,
+  "receiveBufferSize": 8192,
+  "sendBufferSize": 8192,
+  "setstatusandtime": false,
+  "keepsessionalive": true,
+  "name": "suscripción 1 s",
+  "applicationName": "",
+  "applicationUri": ""
+ },
+ {
+  "id": "pf_val",
+  "type": "function",
+  "z": "pf_sup",
+  "x": 790,
+  "y": 120,
+  "wires": [
+   [
+    "pf_pub_bom"
+   ],
+   [
+    "pf_lk_bom"
+   ]
+  ],
+  "name": "NodeId -> tópico",
+  "func": "// Publica lo que llega por OPC UA. «bomba» es el estado REAL (BombaMarcha), no la orden.\nconst temas = {\n    'ns=2;s=Bombeo.Presion': 'planta/bombeo/presion',\n    'ns=2;s=Bombeo.BombaMarcha': 'planta/bombeo/bomba',\n    'ns=2;s=Bombeo.Alarma': 'planta/bombeo/alarma'\n};\nconst tema = temas[msg.topic];\nif (!tema) { return null; }\nconst m = { topic: tema, payload: msg.payload };\nreturn [m, RED.util.cloneMessage(m)];",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_pub_bom",
+  "type": "mqtt out",
+  "z": "pf_sup",
+  "x": 1010,
+  "y": 100,
+  "wires": [],
+  "name": "planta/bombeo/*",
+  "topic": "",
+  "qos": "0",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pf_broker"
+ },
+ {
+  "id": "pf_lk_bom",
+  "type": "link out",
+  "z": "pf_sup",
+  "x": 1005,
+  "y": 150,
+  "wires": [],
+  "name": "bomba -> Gestión",
+  "mode": "link",
+  "links": [
+   "pf_li_bom"
+  ]
+ },
+ {
+  "id": "pf_t2",
+  "type": "inject",
+  "z": "pf_sup",
+  "x": 140,
+  "y": 260,
+  "wires": [
+   [
+    "pf_it_leer"
+   ]
+  ],
+  "name": "cada 2 s",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "2",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "5",
+  "topic": "",
+  "payload": "",
+  "payloadType": "str"
+ },
+ {
+  "id": "pf_it_leer",
+  "type": "OpcUa-Item",
+  "z": "pf_sup",
+  "x": 380,
+  "y": 260,
+  "wires": [
+   [
+    "pf_leer"
+   ]
+  ],
+  "item": "ns=2;s=Bombeo.Presion",
+  "datatype": "UInt16",
+  "value": "",
+  "name": "Presion"
+ },
+ {
+  "id": "pf_leer",
+  "type": "OpcUa-Client",
+  "z": "pf_sup",
+  "x": 580,
+  "y": 260,
+  "wires": [
+   [
+    "pf_ts"
+   ],
+   []
+  ],
+  "endpoint": "pf_ua",
+  "action": "read",
+  "deadbandtype": "a",
+  "deadbandvalue": 1,
+  "time": 1,
+  "timeUnit": "s",
+  "certificate": "n",
+  "localfile": "",
+  "localkeyfile": "",
+  "securitymode": "None",
+  "securitypolicy": "None",
+  "useTransport": false,
+  "maxChunkCount": 1,
+  "maxMessageSize": 8192,
+  "receiveBufferSize": 8192,
+  "sendBufferSize": 8192,
+  "setstatusandtime": false,
+  "keepsessionalive": true,
+  "name": "lectura periódica",
+  "applicationName": "",
+  "applicationUri": ""
+ },
+ {
+  "id": "pf_ts",
+  "type": "function",
+  "z": "pf_sup",
+  "x": 800,
+  "y": 260,
+  "wires": [],
+  "name": "estado y marca de origen",
+  "func": "// Un valor quieto no genera notificaciones: esta lectura distingue «no ha cambiado»\n// (la marca de origen sigue avanzando) de «el PLC ya no responde» (la marca se detiene).\nif (msg.error) { flow.set('bombeo_estado', String(msg.error)); return null; }\nconst sc = msg.statusCode || {};\nconst codigo = sc.value !== undefined ? sc.value : sc._value;\nconst nombre = sc.name || sc._name || ('0x' + Number(codigo || 0).toString(16));\nconst ts = msg.sourceTimestamp ? new Date(msg.sourceTimestamp).getTime() : 0;\nflow.set('bombeo_estado', nombre + (ts ? ' · origen ' + new Date(ts).toLocaleTimeString('es-EC',\n    { timeZone: 'America/Guayaquil', hour12: false }) : ''));\nif (codigo === 0 && ts) { flow.set('bombeo_ts', ts); }\nreturn null;",
+  "outputs": 0,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_t1",
+  "type": "inject",
+  "z": "pf_sup",
+  "x": 140,
+  "y": 340,
+  "wires": [
+   [
+    "pf_edad"
+   ]
+  ],
+  "name": "cada 1 s",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "1",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "2",
+  "topic": "",
+  "payload": "",
+  "payloadType": "str"
+ },
+ {
+  "id": "pf_edad",
+  "type": "function",
+  "z": "pf_sup",
+  "x": 390,
+  "y": 340,
+  "wires": [
+   [
+    "pf_tx_edad_b"
+   ],
+   [
+    "pf_tx_datos_b"
+   ],
+   [
+    "pf_tx_edad_t"
+   ],
+   [
+    "pf_tx_datos_t"
+   ],
+   [
+    "pf_tx_opc"
+   ]
+  ],
+  "name": "antigüedad y «sin datos»",
+  "func": "// Límites: bomba 5 s (la pasarela lee cada 1 s y aquí se consulta cada 2 s);\n// tanque 75 s (el nodo envía cada 30 s: dos envíos perdidos más un margen).\nconst LIM_BOMBA = 5, LIM_TANQUE = 75;\nfunction linea(ts, limite, sinTs) {\n    if (!ts) { return [{ payload: sinTs }, { payload: '⚠ SIN DATOS' }]; }\n    const s = Math.max(0, Math.round((Date.now() - ts) / 1000));\n    return [{ payload: s + ' s' },\n            { payload: s > limite ? '⚠ SIN DATOS (límite ' + limite + ' s)' : 'al día' }];\n}\nconst b = linea(flow.get('bombeo_ts'), LIM_BOMBA, '—');\nconst t = linea(flow.get('tanque_ts'), LIM_TANQUE, flow.get('tanque_sin_hora') ? 'nodo sin hora' : '—');\nif (flow.get('tanque_sin_hora') && flow.get('tanque_ts')) t[0].payload += ' · hora de ChirpStack';\nreturn [b[0], b[1], t[0], t[1], { payload: flow.get('bombeo_estado') || 'sin lectura' }];",
+  "outputs": 5,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_in_p",
+  "type": "mqtt in",
+  "z": "pf_sup",
+  "x": 160,
+  "y": 440,
+  "wires": [
+   [
+    "pf_bar"
+   ]
+  ],
+  "name": "",
+  "topic": "planta/bombeo/presion",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "pf_broker",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "pf_bar",
+  "type": "function",
+  "z": "pf_sup",
+  "x": 380,
+  "y": 440,
+  "wires": [
+   [
+    "pf_med_p"
+   ]
+  ],
+  "name": "cuentas a bar",
+  "func": "// 0..1023 cuentas = 0..10,0 bar\nreturn { payload: Math.round(Number(msg.payload) / 1023 * 100) / 10 };",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_med_p",
+  "type": "ui-gauge",
+  "z": "pf_sup",
+  "x": 600,
+  "y": 440,
+  "wires": [],
+  "name": "Presión",
+  "group": "pf_g_bom",
+  "order": 1,
+  "width": "4",
+  "height": "3",
+  "gtype": "gauge-34",
+  "gstyle": "needle",
+  "title": "Presión",
+  "units": "bar",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": "0",
+    "color": "#4caf50"
+   },
+   {
+    "from": "7",
+    "color": "#ff9800"
+   },
+   {
+    "from": "8",
+    "color": "#f44336"
+   }
+  ],
+  "min": 0,
+  "max": 10,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": ""
+ },
+ {
+  "id": "pf_in_b",
+  "type": "mqtt in",
+  "z": "pf_sup",
+  "x": 160,
+  "y": 500,
+  "wires": [
+   [
+    "pf_f_b"
+   ]
+  ],
+  "name": "",
+  "topic": "planta/bombeo/bomba",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "pf_broker",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "pf_f_b",
+  "type": "function",
+  "z": "pf_sup",
+  "x": 380,
+  "y": 500,
+  "wires": [
+   [
+    "pf_tx_bomba"
+   ]
+  ],
+  "name": "texto bomba",
+  "func": "return { payload: Number(msg.payload) ? 'EN MARCHA' : 'parada' };",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_tx_bomba",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 600,
+  "y": 500,
+  "wires": [],
+  "group": "pf_g_bom",
+  "order": 2,
+  "width": "4",
+  "height": "1",
+  "name": "Bomba B-101",
+  "label": "Bomba B-101",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_in_a",
+  "type": "mqtt in",
+  "z": "pf_sup",
+  "x": 160,
+  "y": 560,
+  "wires": [
+   [
+    "pf_f_a"
+   ]
+  ],
+  "name": "",
+  "topic": "planta/bombeo/alarma",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "pf_broker",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "pf_f_a",
+  "type": "function",
+  "z": "pf_sup",
+  "x": 380,
+  "y": 560,
+  "wires": [
+   [
+    "pf_tx_al_b"
+   ]
+  ],
+  "name": "texto alarma",
+  "func": "return { payload: Number(msg.payload) ? '⚠ SOBREPRESIÓN' : 'normal' };",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_tx_al_b",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 600,
+  "y": 560,
+  "wires": [],
+  "group": "pf_g_bom",
+  "order": 3,
+  "width": "4",
+  "height": "1",
+  "name": "Alarma",
+  "label": "Alarma",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_tx_edad_b",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 900,
+  "y": 300,
+  "wires": [],
+  "group": "pf_g_bom",
+  "order": 4,
+  "width": "4",
+  "height": "1",
+  "name": "Antigüedad del dato",
+  "label": "Antigüedad del dato",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_tx_datos_b",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 900,
+  "y": 340,
+  "wires": [],
+  "group": "pf_g_bom",
+  "order": 5,
+  "width": "4",
+  "height": "1",
+  "name": "Datos",
+  "label": "Datos",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_tx_opc",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 900,
+  "y": 460,
+  "wires": [],
+  "group": "pf_g_bom",
+  "order": 6,
+  "width": "4",
+  "height": "1",
+  "name": "OPC UA",
+  "label": "OPC UA",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_c2",
+  "type": "comment",
+  "z": "pf_sup",
+  "x": 180,
+  "y": 640,
+  "wires": [],
+  "name": "Camino de radio: ChirpStack -> planta/lorawan/...",
+  "info": ""
+ },
+ {
+  "id": "pf_up",
+  "type": "mqtt in",
+  "z": "pf_sup",
+  "x": 200,
+  "y": 700,
+  "wires": [
+   [
+    "pf_filtro"
+   ]
+  ],
+  "name": "ChirpStack uplink",
+  "topic": "application/+/device/+/event/up",
+  "qos": "0",
+  "datatype": "json",
+  "broker": "pf_broker",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "pf_filtro",
+  "type": "function",
+  "z": "pf_sup",
+  "x": 460,
+  "y": 700,
+  "wires": [
+   [
+    "pf_l106",
+    "pf_tanque"
+   ]
+  ],
+  "name": "solo mi nodo",
+  "func": "// Evita que se cuele el nodo emulado del banco: filtra por nombre de dispositivo.\nconst mio = (global.get('pf') || {}).dispositivo;\nconst nombre = msg.payload.deviceInfo && msg.payload.deviceInfo.deviceName;\nif (mio && nombre !== mio) { return null; }\nif (!msg.payload.object) { return null; }\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_l106",
+  "type": "function",
+  "z": "pf_sup",
+  "x": 690,
+  "y": 680,
+  "wires": [
+   [
+    "pf_pub_lora"
+   ]
+  ],
+  "name": "L10.6 decodificar",
+  "func": "// El mismo trío de la práctica L10 (parte V): entrada MQTT, traducción y salida MQTT.\nconst up = msg.payload;\nconst d = up.object;\nconst meta = up.rxInfo[0];\nreturn [[\n  { topic: \"planta/lorawan/temperatura\", payload: d.temperatura },\n  { topic: \"planta/lorawan/nivel\", payload: d.nivel },\n  { topic: \"planta/lorawan/alarma\", payload: (d.alarma_temp || d.alarma_nivel) ? 1 : 0 },\n  { topic: \"planta/lorawan/calidad\",\n    payload: { rssi: meta.rssi, snr: meta.snr, medio: \"LoRaWAN\", ts_nodo: d.ts_iso } }\n]];",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_pub_lora",
+  "type": "mqtt out",
+  "z": "pf_sup",
+  "x": 920,
+  "y": 680,
+  "wires": [],
+  "name": "planta/lorawan/*",
+  "topic": "",
+  "qos": "0",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pf_broker"
+ },
+ {
+  "id": "pf_tanque",
+  "type": "function",
+  "z": "pf_sup",
+  "x": 690,
+  "y": 760,
+  "wires": [
+   [
+    "pf_med_n"
+   ],
+   [
+    "pf_med_t"
+   ],
+   [
+    "pf_tx_al_t"
+   ],
+   [
+    "pf_tx_radio"
+   ],
+   [
+    "pf_lk_tan"
+   ]
+  ],
+  "name": "tablero del tanque",
+  "func": "const d = msg.payload.object, meta = msg.payload.rxInfo[0];\n// La antigüedad se calcula con la hora del NODO (ts_nodo). Si el nodo no tiene reloj (DS3231),\n// se usa la hora en que ChirpStack recibió el mensaje, y el tablero lo indica.\nconst llegada = Date.parse(msg.payload.time) || Date.now();\nflow.set('tanque_sin_hora', !d.ts_nodo);\nflow.set('tanque_ts', d.ts_nodo ? d.ts_nodo * 1000 : llegada);\nconst a = [d.alarma_temp ? 'TEMPERATURA' : null, d.alarma_nivel ? 'NIVEL' : null].filter(Boolean);\nreturn [{ payload: d.nivel }, { payload: d.temperatura },\n        { payload: a.length ? '⚠ ' + a.join(' y ') : 'normal' },\n        { payload: 'RSSI ' + meta.rssi + ' dBm · SNR ' + meta.snr + ' dB · FCnt ' + msg.payload.fCnt },\n        { topic: 'uplink', payload: d }];",
+  "outputs": 5,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_med_n",
+  "type": "ui-gauge",
+  "z": "pf_sup",
+  "x": 910,
+  "y": 720,
+  "wires": [],
+  "name": "Nivel",
+  "group": "pf_g_tan",
+  "order": 1,
+  "width": "4",
+  "height": "3",
+  "gtype": "gauge-34",
+  "gstyle": "needle",
+  "title": "Nivel",
+  "units": "%",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": "0",
+    "color": "#f44336"
+   },
+   {
+    "from": "20",
+    "color": "#4caf50"
+   },
+   {
+    "from": "90",
+    "color": "#f44336"
+   }
+  ],
+  "min": 0,
+  "max": 100,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": ""
+ },
+ {
+  "id": "pf_med_t",
+  "type": "ui-gauge",
+  "z": "pf_sup",
+  "x": 940,
+  "y": 760,
+  "wires": [],
+  "name": "Temperatura (fija)",
+  "group": "pf_g_tan",
+  "order": 2,
+  "width": "4",
+  "height": "3",
+  "gtype": "gauge-34",
+  "gstyle": "needle",
+  "title": "Temperatura (fija)",
+  "units": "°C",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": "0",
+    "color": "#ff9800"
+   },
+   {
+    "from": "5",
+    "color": "#4caf50"
+   },
+   {
+    "from": "30",
+    "color": "#f44336"
+   }
+  ],
+  "min": 0,
+  "max": 50,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": ""
+ },
+ {
+  "id": "pf_tx_al_t",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 900,
+  "y": 800,
+  "wires": [],
+  "group": "pf_g_tan",
+  "order": 3,
+  "width": "4",
+  "height": "1",
+  "name": "Alarma",
+  "label": "Alarma",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_tx_radio",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 900,
+  "y": 840,
+  "wires": [],
+  "group": "pf_g_tan",
+  "order": 6,
+  "width": "4",
+  "height": "1",
+  "name": "Radio",
+  "label": "Radio",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_tx_edad_t",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 900,
+  "y": 380,
+  "wires": [],
+  "group": "pf_g_tan",
+  "order": 4,
+  "width": "4",
+  "height": "1",
+  "name": "Antigüedad del dato",
+  "label": "Antigüedad del dato",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_tx_datos_t",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 900,
+  "y": 420,
+  "wires": [],
+  "group": "pf_g_tan",
+  "order": 5,
+  "width": "4",
+  "height": "1",
+  "name": "Datos",
+  "label": "Datos",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_lk_tan",
+  "type": "link out",
+  "z": "pf_sup",
+  "x": 895,
+  "y": 880,
+  "wires": [],
+  "name": "tanque -> Gestión",
+  "mode": "link",
+  "links": [
+   "pf_li_tan"
+  ]
+ },
+ {
+  "id": "pf_in_erp",
+  "type": "mqtt in",
+  "z": "pf_sup",
+  "x": 160,
+  "y": 920,
+  "wires": [
+   [
+    "pf_fil_erp"
+   ]
+  ],
+  "name": "",
+  "topic": "planta/erp/solicitud",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "pf_broker",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "pf_tx_erp",
+  "type": "ui-text",
+  "z": "pf_sup",
+  "x": 420,
+  "y": 920,
+  "wires": [],
+  "group": "pf_g_erp",
+  "order": 1,
+  "width": "4",
+  "height": "1",
+  "name": "Última solicitud",
+  "label": "Última solicitud",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "className": ""
+ },
+ {
+  "id": "pf_c3",
+  "type": "comment",
+  "z": "pf_ges",
+  "x": 190,
+  "y": 40,
+  "wires": [],
+  "name": "Configuración e inicio de sesión (una vez)",
+  "info": "Lee /data/pf_odoo.json (no se versiona)."
+ },
+ {
+  "id": "pf_ini",
+  "type": "inject",
+  "z": "pf_ges",
+  "x": 130,
+  "y": 100,
+  "wires": [
+   [
+    "pf_file"
+   ]
+  ],
+  "name": "al arrancar",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "2",
+  "topic": "",
+  "payload": "",
+  "payloadType": "str"
+ },
+ {
+  "id": "pf_file",
+  "type": "file in",
+  "z": "pf_ges",
+  "x": 330,
+  "y": 100,
+  "wires": [
+   [
+    "pf_cfg"
+   ]
+  ],
+  "name": "pf_odoo.json",
+  "filename": "/data/pf_odoo.json",
+  "filenameType": "str",
+  "format": "utf8",
+  "chunk": false,
+  "sendError": false,
+  "encoding": "none",
+  "allProps": false
+ },
+ {
+  "id": "pf_cfg",
+  "type": "function",
+  "z": "pf_ges",
+  "x": 550,
+  "y": 100,
+  "wires": [
+   [
+    "pf_h1"
+   ]
+  ],
+  "name": "configuración y login",
+  "func": "function rpc(service, method, args) {\n    msg.headers = { 'Content-Type': 'application/json' };\n    msg.payload = { jsonrpc: '2.0', method: 'call', params: { service, method, args } };\n}\n\nconst c = JSON.parse(msg.payload);\nglobal.set('pf', c);\nrpc('common', 'login', [c.db, c.usuario, c.clave]);\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_h1",
+  "type": "http request",
+  "z": "pf_ges",
+  "x": 760,
+  "y": 100,
+  "wires": [
+   [
+    "pf_uid"
+   ]
+  ],
+  "name": "POST /jsonrpc",
+  "method": "POST",
+  "ret": "obj",
+  "paytoqs": "ignore",
+  "url": "http://host.docker.internal:8069/jsonrpc",
+  "tls": "",
+  "persist": false,
+  "proxy": "",
+  "authType": "",
+  "senderr": false,
+  "headers": []
+ },
+ {
+  "id": "pf_uid",
+  "type": "function",
+  "z": "pf_ges",
+  "x": 940,
+  "y": 100,
+  "wires": [],
+  "name": "guarda el uid",
+  "func": "if (msg.payload.error) {\n    node.error('Odoo: ' + ((msg.payload.error.data || {}).message || msg.payload.error.message), msg);\n    return null;\n}\n\nif (!msg.payload.result) { node.error('Odoo rechazó el usuario o la contraseña', msg); return null; }\nflow.set('uid', msg.payload.result);\nnode.status({ fill: 'green', shape: 'dot', text: 'uid ' + msg.payload.result });\nreturn null;",
+  "outputs": 0,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_c4",
+  "type": "comment",
+  "z": "pf_ges",
+  "x": 190,
+  "y": 180,
+  "wires": [],
+  "name": "R1 (bomba) y R2 (tanque)",
+  "info": ""
+ },
+ {
+  "id": "pf_li_bom",
+  "type": "link in",
+  "z": "pf_ges",
+  "x": 115,
+  "y": 240,
+  "wires": [
+   [
+    "pf_al_b"
+   ]
+  ],
+  "name": "desde OPC UA",
+  "links": [
+   "pf_lk_bom"
+  ]
+ },
+ {
+  "id": "pf_al_b",
+  "type": "function",
+  "z": "pf_ges",
+  "x": 300,
+  "y": 240,
+  "wires": [
+   [
+    "pf_10s"
+   ]
+  ],
+  "name": "alarma y última presión",
+  "func": "if (msg.topic === 'planta/bombeo/presion') { flow.set('presion', Number(msg.payload)); return null; }\nif (msg.topic !== 'planta/bombeo/alarma') { return null; }\nif (Number(msg.payload)) { flow.set('presionDisparo', flow.get('presion')); }\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_10s",
+  "type": "trigger",
+  "z": "pf_ges",
+  "x": 520,
+  "y": 240,
+  "wires": [
+   [
+    "pf_r1"
+   ]
+  ],
+  "name": "10 s seguidos en 1",
+  "op1": "",
+  "op2": "",
+  "op1type": "nul",
+  "op2type": "payl",
+  "duration": "10",
+  "extend": false,
+  "overrideDelay": false,
+  "units": "s",
+  "reset": "0",
+  "bytopic": "all",
+  "topic": "topic",
+  "outputs": 1
+ },
+ {
+  "id": "pf_r1",
+  "type": "function",
+  "z": "pf_ges",
+  "x": 730,
+  "y": 240,
+  "wires": [
+   [
+    "pf_hay"
+   ]
+  ],
+  "name": "R1: solicitud B-101",
+  "func": "const hora = new Date().toLocaleTimeString('es-EC', { timeZone: 'America/Guayaquil', hour12: false });\n\nif (!Number(msg.payload)) { return null; }\nconst c = global.get('pf') || {};\nconst cuentas = flow.get('presionDisparo');\nconst bar = (cuentas / 1023 * 10).toFixed(1);\nmsg.solicitud = {\n    equipo: c.equipo_b101, codigo: 'B-101', prioridad: '3',\n    motivo: 'B-101: sobrepresión (R1), ' + bar + ' bar',\n    detalle: 'Presión al disparo: ' + bar + ' bar (' + cuentas + ' cuentas). Umbral: 818 cuentas (8,0 bar). ' +\n        'Hora: ' + hora + '. Camino: Controllino (Modbus TCP) -> opcua-py (OPC UA) -> Node-RED.'\n};\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_li_tan",
+  "type": "link in",
+  "z": "pf_ges",
+  "x": 115,
+  "y": 300,
+  "wires": [
+   [
+    "pf_r2"
+   ]
+  ],
+  "name": "desde LoRaWAN",
+  "links": [
+   "pf_lk_tan"
+  ]
+ },
+ {
+  "id": "pf_r2",
+  "type": "function",
+  "z": "pf_ges",
+  "x": 730,
+  "y": 300,
+  "wires": [
+   [
+    "pf_hay"
+   ]
+  ],
+  "name": "R2: solicitud TR-01",
+  "func": "const hora = new Date().toLocaleTimeString('es-EC', { timeZone: 'America/Guayaquil', hour12: false });\n\nconst d = msg.payload;\nif (!d.alarma_temp && !d.alarma_nivel) { return null; }\nconst c = global.get('pf') || {};\nconst causa = d.alarma_nivel ? 'nivel ' + d.nivel.toFixed(1) + ' %' : 'temperatura ' + d.temperatura.toFixed(1) + ' °C';\nmsg.solicitud = {\n    equipo: c.equipo_tr01, codigo: 'TR-01', prioridad: '2',\n    motivo: 'TR-01: alarma de tanque (R2), ' + causa,\n    detalle: 'Nivel: ' + d.nivel.toFixed(1) + ' % (límites 20-90). Temperatura: ' + d.temperatura.toFixed(1) +\n        ' °C (límites 5-30). Hora: ' + hora + '. Camino: PLC 14 (LoRaWAN) -> ChirpStack -> MQTT -> Node-RED.'\n};\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_man",
+  "type": "inject",
+  "z": "pf_ges",
+  "x": 190,
+  "y": 360,
+  "wires": [
+   [
+    "pf_prueba"
+   ]
+  ],
+  "name": "solicitud de prueba (Paso 33)",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "",
+  "once": false,
+  "onceDelay": "3",
+  "topic": "",
+  "payload": "",
+  "payloadType": "str"
+ },
+ {
+  "id": "pf_prueba",
+  "type": "function",
+  "z": "pf_ges",
+  "x": 470,
+  "y": 360,
+  "wires": [
+   [
+    "pf_hay"
+   ]
+  ],
+  "name": "datos de prueba TR-01",
+  "func": "const c = global.get('pf') || {};\nmsg.solicitud = { equipo: c.equipo_tr01, codigo: 'TR-01', prioridad: '2',\n    motivo: 'TR-01: prueba manual desde Node-RED', detalle: 'Paso 33: comprobación de create.' };\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_hay",
+  "type": "function",
+  "z": "pf_ges",
+  "x": 300,
+  "y": 440,
+  "wires": [
+   [
+    "pf_h2"
+   ]
+  ],
+  "name": "¿hay una abierta?",
+  "func": "function rpc(service, method, args) {\n    msg.headers = { 'Content-Type': 'application/json' };\n    msg.payload = { jsonrpc: '2.0', method: 'call', params: { service, method, args } };\n}\n\nconst c = global.get('pf'), uid = flow.get('uid');\nif (!c || !uid) { node.error('Sin sesión en Odoo: pulsa «al arrancar»', msg); return null; }\n// Dos condiciones de la guía (equipo y etapa no terminada) y que no esté archivada.\nrpc('object', 'execute_kw', [c.db, uid, c.clave, 'maintenance.request', 'search_count',\n    [[['equipment_id', '=', msg.solicitud.equipo], ['stage_id.done', '=', false], ['archive', '=', false]]]]);\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_h2",
+  "type": "http request",
+  "z": "pf_ges",
+  "x": 500,
+  "y": 440,
+  "wires": [
+   [
+    "pf_crear"
+   ]
+  ],
+  "name": "POST /jsonrpc",
+  "method": "POST",
+  "ret": "obj",
+  "paytoqs": "ignore",
+  "url": "http://host.docker.internal:8069/jsonrpc",
+  "tls": "",
+  "persist": false,
+  "proxy": "",
+  "authType": "",
+  "senderr": false,
+  "headers": []
+ },
+ {
+  "id": "pf_crear",
+  "type": "function",
+  "z": "pf_ges",
+  "x": 690,
+  "y": 440,
+  "wires": [
+   [
+    "pf_h3"
+   ]
+  ],
+  "name": "si no hay, crear",
+  "func": "if (msg.payload.error) {\n    node.error('Odoo: ' + ((msg.payload.error.data || {}).message || msg.payload.error.message), msg);\n    return null;\n}\n\nfunction rpc(service, method, args) {\n    msg.headers = { 'Content-Type': 'application/json' };\n    msg.payload = { jsonrpc: '2.0', method: 'call', params: { service, method, args } };\n}\n\nconst s = msg.solicitud, c = global.get('pf');\nif (msg.payload.result > 0) {\n    node.status({ fill: 'yellow', shape: 'ring', text: s.codigo + ': ya hay abierta' });\n    return null;\n}\nrpc('object', 'execute_kw', [c.db, flow.get('uid'), c.clave, 'maintenance.request', 'create',\n    [{ name: s.motivo, equipment_id: s.equipo, maintenance_type: 'corrective',\n       priority: s.prioridad, description: s.detalle }]]);\nnode.status({ fill: 'green', shape: 'dot', text: s.codigo + ': creando' });\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_h3",
+  "type": "http request",
+  "z": "pf_ges",
+  "x": 880,
+  "y": 440,
+  "wires": [
+   [
+    "pf_eco"
+   ]
+  ],
+  "name": "POST /jsonrpc",
+  "method": "POST",
+  "ret": "obj",
+  "paytoqs": "ignore",
+  "url": "http://host.docker.internal:8069/jsonrpc",
+  "tls": "",
+  "persist": false,
+  "proxy": "",
+  "authType": "",
+  "senderr": false,
+  "headers": []
+ },
+ {
+  "id": "pf_eco",
+  "type": "function",
+  "z": "pf_ges",
+  "x": 1070,
+  "y": 440,
+  "wires": [
+   [
+    "pf_pub_erp"
+   ]
+  ],
+  "name": "anunciar la solicitud",
+  "func": "if (msg.payload.error) {\n    node.error('Odoo: ' + ((msg.payload.error.data || {}).message || msg.payload.error.message), msg);\n    return null;\n}\nconst hora = new Date().toLocaleTimeString('es-EC', { timeZone: 'America/Guayaquil', hour12: false });\n\nreturn { topic: 'planta/erp/solicitud',\n    payload: '#' + msg.payload.result + ' · ' + msg.solicitud.motivo + ' · ' + hora };",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": []
+ },
+ {
+  "id": "pf_pub_erp",
+  "type": "mqtt out",
+  "z": "pf_ges",
+  "x": 1280,
+  "y": 440,
+  "wires": [],
+  "name": "planta/erp/solicitud",
+  "topic": "",
+  "qos": "0",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "pf_broker"
+ },
+ {
+  "id": "pf_fil_erp",
+  "type": "function",
+  "z": "pf_sup",
+  "name": "solo solicitudes de este banco",
+  "func": "// Las solicitudes del banco presencial son texto. Un objeto es un mensaje retenido\n// del banco virtual en el mismo tema: no se muestra.\nif (typeof msg.payload !== 'string') { msg.payload = '—'; }\nreturn msg;",
+  "outputs": 1,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 350,
+  "y": 960,
+  "wires": [
+   [
+    "pf_tx_erp"
+   ]
+  ]
+ }
+]

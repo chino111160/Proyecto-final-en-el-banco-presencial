@@ -1,0 +1,18 @@
+﻿12:17:03 === Nodo TR-01: ESP32 PLC 14 -> LoRaWAN (RN2903, US915 sub-banda 2) ===
+12:17:03 [AVISO] DS3231 sin hora: envia 'hora <unix>'
+12:17:04 Modulo: RN2903 1.0.5 Nov 06 2018 10:45:27
+12:17:04 HWEUI de fabrica (registralo como DevEUI en ChirpStack): 0004A30B0108973F
+12:17:09 MAC configurada (ok): sub-banda 2 = canales 8-15 + 65, 0 errores de canal
+12:17:09 [SIN CLAVE] registra el DevEUI 0004A30B0108973F en ChirpStack y pon su AppKey en credenciales.h
+12:17:14 [SIN CLAVE] registra el DevEUI 0004A30B0108973F en ChirpStack y pon su AppKey en credenciales.h
+12:17:44 [SIN CLAVE] registra el DevEUI 0004A30B0108973F en ChirpStack y pon su AppKey en credenciales.h
+12:17:46 HWEUI (DevEUI) 0004A30B0108973F | unido 0 | DR3 | periodo 30 s | envios 0 (ok 0)
+12:17:46 Nivel SIMULADO: crudo 0 | 50.0 % | calibracion min=0 max=4095
+12:17:46 v4: crudo I0_7_V=0 | crudo I0_7_MA=0
+12:17:46 Reloj DS3231: 0 (Unix UTC; 0 = sin reloj o sin poner en hora)
+12:18:10 No se pudo poner la hora (revisa el cableado I2C del DS3231)
+12:18:14 [SIN CLAVE] registra el DevEUI 0004A30B0108973F en ChirpStack y pon su AppKey en credenciales.h
+12:18:15 HWEUI (DevEUI) 0004A30B0108973F | unido 0 | DR3 | periodo 30 s | envios 0 (ok 0)
+12:18:15 Nivel SIMULADO: crudo 0 | 50.0 % | calibracion min=0 max=4095
+12:18:15 v4: crudo I0_7_V=0 | crudo I0_7_MA=0
+12:18:15 Reloj DS3231: 0 (Unix UTC; 0 = sin reloj o sin poner en hora)

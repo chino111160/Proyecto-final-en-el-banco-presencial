@@ -1,0 +1,369 @@
+﻿0/6 Pausa lo emulado del banco virtual 3D (su Node-RED, su nodo LoRa y su pasarela LoRa usan los mismos topicos y el mismo ChirpStack; sus datos se conservan)
+    pausado tab-nodered
+    pausado tab1-esp32plc
+    pausado tab-lora
+1/6 Copia de tu modelo OPC UA y tus flujos (solo la primera vez)
+2/6 ot-lab: node-red, opcua-py y opcua-explorer
+ Container opcua-py Starting 
+ Container node-red Starting 
+ Container opcua-py Started 
+ Container opcua-explorer Starting 
+ Container node-red Started 
+ Container opcua-explorer Started 
+3/6 Banco virtual (solo red interna y broker; no pulses «Preparar el tablero»)
+ Image tablero-pasarela Building 
+ Image tablero-pc Building 
+ Image tablero-equipo Building 
+ Image tablero-equipo Building 
+ Image tablero-panel Building 
+ Image tablero-web Building 
+ Image tablero-s7 Building 
+ Image tablero-equipo Building 
+ Image tablero-pc Building 
+ Image tablero-equipo Building 
+ Image tablero-equipo Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 6.98kB 0.1s done
+#1 DONE 0.1s
+
+#2 [web internal] load build definition from Dockerfile.web
+#2 transferring dockerfile: 2.32kB done
+#2 DONE 0.0s
+
+#3 [pasarela internal] load build definition from Dockerfile.pasarela
+#3 transferring dockerfile: 552B done
+#3 DONE 0.0s
+
+#4 [s7 internal] load build definition from Dockerfile.s7
+#4 transferring dockerfile: 198B done
+#4 DONE 0.0s
+
+#5 [atacante internal] load build definition from Dockerfile.pc
+#5 transferring dockerfile: 1.68kB done
+#5 DONE 0.1s
+
+#6 [panel internal] load build definition from Dockerfile.panel
+#6 transferring dockerfile: 706B done
+#6 DONE 0.1s
+
+#7 [t1-controllino internal] load build definition from Dockerfile.equipo
+#7 transferring dockerfile: 515B done
+#7 DONE 0.1s
+
+#8 [t2-controllino internal] load metadata for docker.io/library/python:3.12-slim
+#8 DONE 0.1s
+
+#9 [s7 internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [s7 1/3] FROM docker.io/library/python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f
+#10 resolve docker.io/library/python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f 0.0s done
+#10 DONE 0.0s
+
+#11 [s7 2/2] RUN pip install --no-cache-dir python-snap7==3.2.1
+#11 CACHED
+
+#12 [t1-controllino 2/3] RUN apt-get update && apt-get install -y --no-install-recommends g++ iproute2     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [t1-esp32plc 3/3] RUN pip install --no-cache-dir cryptography==43.0.3
+#13 CACHED
+
+#14 [atacante internal] load build context
+#14 transferring context: 182B done
+#14 DONE 0.0s
+
+#15 [web internal] load build context
+#15 transferring context: 91B done
+#15 DONE 0.0s
+
+#16 [t2-controllino] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:95e80808d85f4c17b19798446117f0b3fd8726884c181b2320f14f710fa68dc8 0.0s done
+#16 exporting config sha256:e7d5d65047087bc24fe08fa6d18fb4e528e46d3e89fa4c6a7f1f477420ecb4e0
+#16 ...
+
+#17 [atacante 4/7] RUN pip install --no-cache-dir pymodbus==3.6.9 scapy==2.5.0 paho-mqtt==1.6.1
+#17 CACHED
+
+#18 [atacante 5/7] COPY openplc/pc_arranque.sh /usr/local/bin/pc_arranque.sh
+#18 CACHED
+
+#19 [atacante 2/7] RUN apt-get update && apt-get install -y --no-install-recommends         iproute2 iputils-ping net-tools netcat-openbsd nmap tcpdump tshark         mbpoll mosquitto-clients socat picocom minicom curl less nano sudo iperf3         procps ca-certificates     && rm -rf /var/lib/apt/lists/*
+#19 CACHED
+
+#20 [atacante 6/7] COPY openplc/usb485.py dispositivos/bus485.py /opt/banco/
+#20 CACHED
+
+#21 [atacante 3/7] RUN curl -fsSL -o /usr/local/bin/ttyd "https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.$(uname -m)"     && chmod +x /usr/local/bin/ttyd && ttyd --version
+#21 CACHED
+
+#22 [atacante 7/7] RUN sed -i 's/\r$//' /usr/local/bin/pc_arranque.sh && chmod +x /usr/local/bin/pc_arranque.sh
+#22 CACHED
+
+#23 [web servidor 4/5] COPY web/servir.sh /servir.sh
+#23 CACHED
+
+#24 [web servidor 2/5] RUN pip install --no-cache-dir websockify==0.13.0
+#24 CACHED
+
+#25 [web servidor 3/5] COPY web/servir.py /servir.py
+#25 CACHED
+
+#26 [web servidor 5/5] RUN sed -i 's/\r$//' /servir.sh && chmod +x /servir.sh
+#26 CACHED
+
+#16 [t2-controllino] exporting to image
+#16 exporting config sha256:e7d5d65047087bc24fe08fa6d18fb4e528e46d3e89fa4c6a7f1f477420ecb4e0 0.0s done
+#16 exporting attestation manifest sha256:932060b50230de05514d8055c84d43b37286038475d8ccbd849da7f73cab1d25
+#16 exporting attestation manifest sha256:932060b50230de05514d8055c84d43b37286038475d8ccbd849da7f73cab1d25 0.2s done
+#16 exporting manifest list sha256:670ff0282cbc6654728ecb727b60e0d057c8b3d0ee68f73a83e465e6531ac12f
+#16 exporting manifest list sha256:670ff0282cbc6654728ecb727b60e0d057c8b3d0ee68f73a83e465e6531ac12f 0.1s done
+#16 naming to docker.io/library/tablero-equipo:latest 0.1s done
+#16 unpacking to docker.io/library/tablero-equipo:latest
+#16 unpacking to docker.io/library/tablero-equipo:latest 0.1s done
+#16 DONE 0.6s
+
+#27 [s7] exporting to image
+#27 exporting layers done
+#27 exporting manifest sha256:f601117e1bf342fcc6e533f4f280a51f9eba2859ba471a0dec56907e3df33000 0.0s done
+#27 exporting config sha256:9dfd09dd9e15abd7f194cf6890b99fc2e010db6cc4ba2285a17fa302cd0a9cb5 0.0s done
+#27 exporting attestation manifest sha256:b5b994b43bff4eab9794197803c8145c0f3e8ff42e9b11fddb8646a2ed6d0626 0.1s done
+#27 exporting manifest list sha256:6d7b9082440794096b2fdf464810e688ee05d1c4a866712e6919dd3235c5345a 0.1s done
+#27 naming to docker.io/library/tablero-s7:latest 0.0s done
+#27 unpacking to docker.io/library/tablero-s7:latest 0.1s done
+#27 DONE 0.6s
+
+#28 [lora] exporting to image
+#28 exporting layers done
+#28 exporting manifest sha256:252f1b00c9bfc6895ab7637e38261674ac0b2ed63e64dff23f43753becf85386 0.0s done
+#28 exporting config sha256:e2d72e8bef18094aa95836a27a6f752179ea27427663f33b95cc2576b41fbba1 0.1s done
+#28 exporting attestation manifest sha256:ef28fe9484955f5a8834ccc2aa663a385d62c77cc80416929991da066d3b7cb5 0.2s done
+#28 exporting manifest list sha256:91b0a3ec8e250be7465ba9a39a993a4f9bebc04091af350b23fe98ada31fbc75 0.1s done
+#28 naming to docker.io/library/tablero-equipo:latest 0.0s done
+#28 unpacking to docker.io/library/tablero-equipo:latest 0.1s done
+#28 DONE 0.6s
+
+#29 [t1-esp32plc] exporting to image
+#29 exporting layers done
+#29 exporting manifest sha256:599f9c8e73e7711af616bc57ef9794e3110188cfb65f9919b27075c3c70f973b 0.0s done
+#29 exporting config sha256:48c16c5ff24c520698c7902cc6fc66bbf45f0701a7400502284a50b8b9f31f62 0.1s done
+#29 exporting attestation manifest sha256:d02ceb8f04dd78f2caab4c5ce7b2f8c5c2772d12497e9541f6c41f4b0ebf9264 0.2s done
+#29 exporting manifest list sha256:c781d68e2c82b76738b6df87f807af3d4bed1492dc15852129d812b892be6901 0.1s done
+#29 naming to docker.io/library/tablero-equipo:latest 0.0s done
+#29 unpacking to docker.io/library/tablero-equipo:latest 0.1s done
+#29 DONE 0.6s
+
+#30 [t2-esp32plc] exporting to image
+#30 exporting layers done
+#30 exporting manifest sha256:e94a9a3d042bcb1ecae77502f92c6058dbf30ead38ccf6226af3148aa9feb219 0.0s done
+#30 exporting config sha256:9aed6de7946feb353e40101ff12a7dcb7030fb7119981b260618db8ad2d324e5 0.1s done
+#30 exporting attestation manifest sha256:925558f8b7248c029ec140288560d2a59e7491c7224595cb424727d41cb4e9d0 0.2s done
+#30 exporting manifest list sha256:9853209163628a9980d13c9bd4d341a29dd0a1e44d58c99ddb1919b606e4fb86 0.1s done
+#30 naming to docker.io/library/tablero-equipo:latest 0.1s done
+#30 unpacking to docker.io/library/tablero-equipo:latest 0.1s done
+#30 DONE 0.7s
+
+#31 [web] exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:82b9502b8ae4d5c4e0093390ac49a6ff6341619e8ce24a3c2d0d4de0f1318b82 0.0s done
+#31 exporting config sha256:d4a32305d11578ff72c511ce2d7c3946bfa3e8f7a34129439271385685a63e0b 0.0s done
+#31 exporting attestation manifest sha256:5da7b532ab3dd11f82cb6ef3a17994ccc04b53120057e96a533cac24df1af669 0.2s done
+#31 exporting manifest list sha256:a36e5cb22d9b347a7a10bd788ff5afd996a52f88bd2d07b72b9293ce3739a655 0.1s done
+#31 naming to docker.io/library/tablero-web:latest 0.0s done
+#31 unpacking to docker.io/library/tablero-web:latest 0.1s done
+#31 DONE 0.7s
+
+#32 [pc] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:d66a93e6213d526951b135f27e0c884f3a771f1059a72674c3d71a1379d5fdaf 0.0s done
+#32 exporting config sha256:8c4ae37b721467e849a3c1c15df475205d5b5070255567f89f926fe0fd93ecd4 0.0s done
+#32 exporting attestation manifest sha256:bc272a43f779d7ec1b91c44bbca45d22bd34d073439c998ef18a8852c3a31195 0.2s done
+#32 exporting manifest list sha256:f62a7ba1ef9bbe3bd0f2193bf82c9066d2323049709755cfbcba9f26544369b4 0.1s done
+#32 naming to docker.io/library/tablero-pc:latest 0.0s done
+#32 unpacking to docker.io/library/tablero-pc:latest 0.1s done
+#32 DONE 0.7s
+
+#33 [t1-controllino] exporting to image
+#33 exporting layers done
+#33 exporting manifest sha256:b19288284a2f61e62f33191ba26a6905df753b2fa04140f764c27d0e3c6ff969 0.0s done
+#33 exporting config sha256:5d5fdf081fb99f1995aacef073e2008e0a25b06ac967cdcbafcbf43e5b38c5cd 0.1s done
+#33 exporting attestation manifest sha256:ee908d5e6adc343b73462d785f05f99b606bb3bb44477253f43929c339f59969 0.2s done
+#33 exporting manifest list sha256:334c319a8ca1fe8356cdc6756c124915f0ccb8b38530769c758a69b50c520b53 0.1s done
+#33 naming to docker.io/library/tablero-equipo:latest 0.0s done
+#33 unpacking to docker.io/library/tablero-equipo:latest 0.1s done
+#33 DONE 0.7s
+
+#34 [atacante] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:6095842e66583b13bd0b360005641ea8bed238c1a27eefa0ababdc754b1216ec 0.1s done
+#34 exporting config sha256:38e9bd7afce1d1b400a8a373cc8092f0e091ae4050aa63d82fa3cbbb19681eef 0.1s done
+#34 exporting attestation manifest sha256:87fb4374ca174dbbc69d2748bcf66ed91b42562e7d0271099ed714ba1380cac7 0.1s done
+#34 exporting manifest list sha256:58b2a0fa975e9bdffb3b5f6d353ffa361d884ed693f5e4da98b9bd276541ac51 0.1s done
+#34 naming to docker.io/library/tablero-pc:latest 0.0s done
+#34 unpacking to docker.io/library/tablero-pc:latest 0.1s done
+#34 DONE 0.9s
+
+#35 [panel internal] load metadata for docker.io/library/docker:27-cli
+#35 ...
+
+#36 [t2-controllino] resolving provenance for metadata file
+#36 DONE 0.4s
+
+#37 [s7] resolving provenance for metadata file
+#37 DONE 0.4s
+
+#38 [t1-esp32plc] resolving provenance for metadata file
+#38 DONE 0.3s
+
+#39 [lora] resolving provenance for metadata file
+#39 DONE 0.1s
+
+#40 [t2-esp32plc] resolving provenance for metadata file
+#40 DONE 0.2s
+
+#41 [t1-controllino] resolving provenance for metadata file
+#41 DONE 0.1s
+
+#42 [web] resolving provenance for metadata file
+#42 DONE 0.2s
+
+#43 [pc] resolving provenance for metadata file
+#43 DONE 0.2s
+
+#44 [atacante] resolving provenance for metadata file
+#44 DONE 0.0s
+
+#35 [panel internal] load metadata for docker.io/library/docker:27-cli
+#35 DONE 3.6s
+
+#9 [panel internal] load .dockerignore
+#9 CACHED
+
+#10 [panel stage-1 1/5] FROM docker.io/library/python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f
+#10 resolve docker.io/library/python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f 0.0s done
+#10 DONE 0.1s
+
+#45 [panel 1/3] FROM docker.io/library/docker:27-cli@sha256:851f91d241214e7c6db86513b270d58776379aacc5eb9c4a87e5b47115e3065c
+#45 resolve docker.io/library/docker:27-cli@sha256:851f91d241214e7c6db86513b270d58776379aacc5eb9c4a87e5b47115e3065c 0.0s done
+#45 DONE 0.0s
+
+#46 [pasarela 2/3] RUN apk add --no-cache python3 iproute2
+#46 CACHED
+
+#47 [panel stage-1 4/5] RUN pip install --no-cache-dir grpcio chirpstack-api
+#47 CACHED
+
+#48 [panel stage-1 3/5] COPY --from=cli /usr/local/libexec/docker/cli-plugins/docker-compose /usr/local/lib/docker/cli-plugins/docker-compose
+#48 CACHED
+
+#49 [panel stage-1 2/5] COPY --from=cli /usr/local/bin/docker /usr/local/bin/docker
+#49 CACHED
+
+#50 [panel stage-1 5/5] WORKDIR /tablero
+#50 CACHED
+
+#51 [pasarela 3/3] WORKDIR /tablero
+#51 CACHED
+
+#52 [pasarela] exporting to image
+#52 exporting layers done
+#52 exporting manifest sha256:3caa71c1eceee9e57c5ea0a825557aa7cffc3e6734d6dbd952ae692306c20ff7 done
+#52 exporting config sha256:32bce464a9f909ad4df4249fdb0ca751d32e21fd27914c9cf23d13ff3a79948d done
+#52 exporting attestation manifest sha256:8a67ee1720fe7ed0c9b42207550ac11431f92d18851c892e1003a544545a7a2c 0.0s done
+#52 exporting manifest list sha256:678a027490a3ea78bfda095a3d7f0a1f11de3016c5fd038525e341a86712c53d
+#52 exporting manifest list sha256:678a027490a3ea78bfda095a3d7f0a1f11de3016c5fd038525e341a86712c53d 0.0s done
+#52 naming to docker.io/library/tablero-pasarela:latest done
+#52 unpacking to docker.io/library/tablero-pasarela:latest done
+#52 DONE 0.2s
+
+#53 [panel] exporting to image
+#53 exporting layers done
+#53 exporting manifest sha256:05e30df1b6de994c29842e9bdaa22da8f9ec81feb51d5da3f3170adc607b8574 done
+#53 exporting config sha256:657fc4e86dbd51c404a1e2606a1b724f14ff7007a6101ba73dd116c3268ac96e done
+#53 exporting attestation manifest sha256:f8ff576c5e7e13a643013fa3e8e2d31fbd6cf52127ada5352bbdd0e2bb8d679b 0.0s done
+#53 exporting manifest list sha256:1efc4db80fb1ea6ba0567cf7f46154593d454d688aea05b6a7d6a41f6146f7ca 0.0s done
+#53 naming to docker.io/library/tablero-panel:latest done
+#53 unpacking to docker.io/library/tablero-panel:latest done
+#53 DONE 0.1s
+
+#54 [pasarela] resolving provenance for metadata file
+#54 DONE 0.0s
+
+#55 [panel] resolving provenance for metadata file
+#55 DONE 0.0s
+ Image tablero-pc Built 
+ Image tablero-panel Built 
+ Image tablero-equipo Built 
+ Image tablero-equipo Built 
+ Image tablero-equipo Built 
+ Image tablero-pc Built 
+ Image tablero-equipo Built 
+ Image tablero-pasarela Built 
+ Image tablero-web Built 
+ Image tablero-equipo Built 
+ Image tablero-s7 Built 
+ Container tab-pasarela Running 
+ Container tab-web Running 
+ Container tab-atacante Running 
+ Container tab-panel Running 
+ Container tab-puerta Running 
+ Container tab-s7 Running 
+ Container tab-broker Running 
+ Container tab-editor Recreate 
+ Container tab1-esp32plc Recreate 
+ Container tab2-esp32plc Recreate 
+ Container tab2-controllino Recreate 
+ Container tab1-controllino Recreate 
+ Container tab-lora Recreate 
+ Container tab-lora Recreated 
+ Container tab1-esp32plc Recreated 
+ Container tab2-controllino Recreated 
+ Container tab1-controllino Recreated 
+ Container tab2-esp32plc Recreated 
+ Container tab-editor Recreated 
+ Container tab2-esp32plc Starting 
+ Container tab1-controllino Starting 
+ Container tab1-esp32plc Starting 
+ Container tab2-controllino Starting 
+ Container tab-lora Starting 
+ Container tab-editor Starting 
+ Container tab2-esp32plc Started 
+ Container tab1-controllino Started 
+ Container tab1-esp32plc Started 
+ Container tab2-controllino Started 
+ Container tab-lora Started 
+ Container tab-editor Started 
+
+  Laboratorio en el navegador (3D + programar): http://localhost:8090/lab
+  Panel tecnico:                                http://localhost:8090
+  Tablero 3D solo:                              http://localhost:8091
+  Espacio: la construccion dejo ~12GB de cache que no necesitas. Para recuperarlo: en el panel, «Espacio en disco» > Limpiar cache de construccion (o: docker builder prune -af).
+  Para apagarlo todo:  .\lab.ps1 parar
+  node-red ya estaba en el banco
+  opcua-py ya estaba en el banco
+
+  ot-lab y el banco conviven. ot-lab: Node-RED :1880, FUXA :1881, Ignition :8088.
+  Banco: Node-RED :1890, FUXA :1891, ChirpStack :8089. Desde ot-lab se ve el broker 192.168.1.50 y los PLC.
+  L4: con ot-lab arriba crea planta_net en 172.27.0.0/24 (ver su enunciado).
+    pausado de nuevo tab-lora
+    pausado de nuevo tab1-esp32plc
+4/6 ChirpStack con el puerto 1700 publicado para la pasarela física
+ Container l10-postgres Running 
+ Container l10-redis Running 
+ Container l10-chirpstack Running 
+ Container l10-gateway-bridge Running 
+5/6 Odoo de la presencial (se detiene el de la virtual: comparten el puerto 8069)
+ Container pfpres-odoo-db Starting 
+ Container pfpres-odoo-db Started 
+ Container pfpres-odoo Starting 
+ Container pfpres-odoo Started 
+6/6 Configuración de Odoo para Node-RED
+    copiada
+    Node-RED cargó el acceso a Odoo
+
+Para volver al banco virtual 3D al terminar:  .\scripts\reanudar_virtual.ps1
+ChirpStack  http://localhost:8089      Odoo        http://localhost:8069
+Node-RED    http://localhost:1880      Explorador  http://localhost:8600
+Tablero     http://localhost:1880/dashboard/planta

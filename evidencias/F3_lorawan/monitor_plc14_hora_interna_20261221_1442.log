@@ -1,0 +1,11 @@
+14:43:28 MAC configurada (ok): sub-banda 2 = canales 8-15 + 65, 0 errores de canal
+14:43:34 JOIN,1,accepted,5640 ms
+14:43:34 Union OTAA completada: DevAddr 00375D8A, DR3
+14:43:34 Nodo en hora (reloj interno, sin DS3231)
+14:43:40 TX,0,3,20.0,50.0,0,0,1797882211,1000C801F46B298163,mac_tx_ok
+14:44:10 TX,1,3,20.0,50.0,0,0,1797882241,1000C801F46B298181,mac_tx_ok
+14:44:40 TX,2,3,20.0,50.0,0,0,1797882271,1000C801F46B29819F,mac_tx_ok
+14:44:40 HWEUI (DevEUI) 0004A30B0108973F | unido 1 | DR3 | periodo 30 s | envios 3 (ok 3)
+14:44:40 Nivel SIMULADO: crudo 0 | 50.0 % | calibracion min=0 max=4095
+14:44:40 v4: crudo I0_7_V=0 | crudo I0_7_MA=0
+14:44:40 Hora del nodo: 1797882273 (Unix UTC; 0 = sin poner en hora) | DS3231: no hay

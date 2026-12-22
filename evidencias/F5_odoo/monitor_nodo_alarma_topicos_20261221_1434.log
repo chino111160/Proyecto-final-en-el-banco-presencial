@@ -1,0 +1,7 @@
+14:35:04 nivel -> 15
+14:35:04 Nivel simulado: 15.0 % (sale en el proximo envio)
+14:35:26 TX,23,3,20.0,15.0,0,1,0,1400C8009600000000,mac_tx_ok
+14:35:56 TX,24,3,20.0,15.0,0,1,0,1400C8009600000000,mac_tx_ok
+14:36:09 nivel -> 50
+14:36:09 Nivel simulado: 50.0 % (sale en el proximo envio)
+14:36:26 TX,25,3,20.0,50.0,0,0,0,1000C801F400000000,mac_tx_ok
