@@ -40,7 +40,11 @@ Write-Host '6/6 Configuración de Odoo para Node-RED'
 if (Test-Path "$PF\nodered\pf_odoo.json") {
     wsl -d Ubuntu -- bash -lc "cp '$PFwsl/nodered/pf_odoo.json' ~/ot-lab/nodered-data/pf_odoo.json"
     Write-Host '    copiada'
-    # Node-RED ya estaba corriendo cuando se copió: pulsar «al arrancar» para que cargue el acceso a Odoo
+    # Node-RED ya estaba corriendo cuando se copió: pulsar «al arrancar» para que cargue el acceso a Odoo.
+    # Antes hay que esperar a Odoo: si aún no responde, Node-RED se queda sin sesión y no crea solicitudes.
+    for ($i = 0; $i -lt 40; $i++) {
+        try { Invoke-WebRequest http://localhost:8069/web/login -UseBasicParsing -TimeoutSec 5 | Out-Null; break } catch { Start-Sleep 3 }
+    }
     for ($i = 0; $i -lt 20; $i++) {
         try { Invoke-WebRequest -Method Post http://localhost:1880/inject/pf_ini -UseBasicParsing -TimeoutSec 5 | Out-Null; Write-Host '    Node-RED cargó el acceso a Odoo'; break } catch { Start-Sleep 3 }
     }

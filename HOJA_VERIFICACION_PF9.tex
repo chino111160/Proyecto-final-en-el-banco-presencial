@@ -59,7 +59,7 @@ monitor serie del Controllino (115200) y \texttt{python scripts\textbackslash no
 {\footnotesize\texttt{docker exec tab-editor mbpoll -m tcp -a 1 -0 -r 0 -c 6 -t 4 -1 192.168.10.11}}\\
 Escribir \texttt{4} y luego \texttt{7} en el monitor serie y volver a leer (409 y 716). Encender el relé por FC6
 (con 0 al final se apaga):\\
-{\footnotesize\texttt{docker exec tab-editor mbpoll -m tcp -a 1 -0 -r 4 -t 4 -1 -W 192.168.10.11 1}}\\
+{\footnotesize\texttt{docker exec tab-editor mbpoll -m tcp -a 1 -0 -r 4 -t 4 -1 192.168.10.11 1}}\\
 Sin cable de red: I16 marcha, escribir \texttt{8.5} (dispara), escribir \texttt{6}, pulsar I18. Volver a poner el cable y
 \texttt{docker start opcua-py}; en Node-RED, Deploy $>$ Full.
 \item[F2] En UaExpert: \texttt{Objects} $>$ \texttt{Bombeo}; arrastrar \texttt{Presion}; cambiar la presión y ver \texttt{Good}.
